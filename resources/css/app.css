@@ -1,3 +1,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --color-background: #E5E5E5;
+    --color-lightlabel: #FFFFFF;
+    --color-border: #E5E7EB;
+    --color-darklabel: #000000;
+    --color-primary: #0B68B2;
+    --color-primary_hover: #2c85e3;
+    --color-danger: #CF3537;
+    --color-danger_hover: #ad4d57;
+    --color-success: #28A745;
+    --color-success_hover: #3e734a;
+    --color-warning: #FAEA1C;
+    --color-warning_hover: #adab4d;
+}

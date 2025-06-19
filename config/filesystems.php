@@ -60,6 +60,14 @@ return [
             'report' => false,
         ],
 
+        'upload' => [
+            'driver' => 'local',
+            'root' => storage_path('app/upload'),
+            'url' => env('APP_URL').'/storage',
+            'throw' => false,
+        ],
+
+
     ],
 
     /*

@@ -6,17 +6,53 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+    return Inertia::render('Welcome');
+})->name('home');
+
+Route::get('/about', function () {
+    return Inertia::render('AboutUs');
+})->name('about');
+
+Route::get('/academic', function () {
+    return Inertia::render('Academic');
+})->name('academic');
+
+Route::get('/admission', function () {
+    return Inertia::render('Admission');
+})->name('admission');
+
+Route::get('/partnership', function () {
+    return Inertia::render('Partnership');
+})->name('partnership');
+
+Route::get('/gallery', function () {
+    return Inertia::render('Gallery');
+})->name('gallery');
+
+Route::get('/news', function () {
+    return Inertia::render('News');
+})->name('news');
+
+Route::get('/alumni', function () {
+    return Inertia::render('Alumni');
+})->name('alumni');
+
+Route::get('/contact', function () {
+    return Inertia::render('Contact');
+})->name('contact');
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+//file
+Route::get('/file/{path}', function($path){
+    if(storage_path('app/upload/').$path){
+        return response()->file(storage_path('app/upload/').$path);
+    } else {
+        abort(404, 'File Not Found');
+    }
+})->name('file')->where('path', '.*');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
