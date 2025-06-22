@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
@@ -27,10 +28,7 @@ Route::get('/partnership', function () {
 })->name('partnership');
 
 Route::resource('gallery', GalleryController::class);
-
-Route::get('/news', function () {
-    return Inertia::render('News');
-})->name('news');
+Route::resource('event', EventController::class);
 
 Route::get('/alumni', function () {
     return Inertia::render('Alumni');

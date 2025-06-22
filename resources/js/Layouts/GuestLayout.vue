@@ -58,7 +58,7 @@ onUnmounted(() => {
                         <NavLink :href="route('admission')" :active="route().current('admission')">Admissions</NavLink>
                         <NavLink :href="route('partnership')" :active="route().current('partnership')">Partnerships</NavLink>
                         <NavLink :href="route('gallery.index')" :active="route().current('gallery.index')">Gallery</NavLink>
-                        <NavLink :href="route('news')" :active="route().current('news')">News & Events</NavLink>
+                        <NavLink :href="route('event.index')" :active="route().current('event.index')">News & Events</NavLink>
                         <NavLink :href="route('alumni')" :active="route().current('alumni')">Alumni</NavLink>
                         <NavLink :href="route('contact')" :active="route().current('contact')">Contact Us</NavLink>
                     </div>
@@ -72,7 +72,7 @@ onUnmounted(() => {
                     <NavLink :href="route('admission')" :active="route().current('admission')">Admissions</NavLink>
                     <NavLink :href="route('partnership')" :active="route().current('partnership')">Partnerships</NavLink>
                     <NavLink :href="route('gallery.index')" :active="route().current('gallery.index')">Gallery</NavLink>
-                    <NavLink :href="route('news')" :active="route().current('news')">News & Events</NavLink>
+                    <NavLink :href="route('event.index')" :active="route().current('event.index')">News & Events</NavLink>
                     <NavLink :href="route('alumni')" :active="route().current('alumni')">Alumni</NavLink>
                     <NavLink :href="route('contact')" :active="route().current('contact')">Contact Us</NavLink>
                 </div>
@@ -111,7 +111,7 @@ onUnmounted(() => {
                                 <Link :href="route('about')" class="hover:underline">About Us</Link>
                             </li>
                             <li class="mb-4">
-                                <Link :href="route('news')" class="hover:underline">News & Events</Link>
+                                <Link :href="route('event.index')" class="hover:underline">News & Events</Link>
                             </li>
                             <li>
                                 <Link :href="route('contact')" class="hover:underline">Contact Us</Link>
