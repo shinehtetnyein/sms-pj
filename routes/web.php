@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -25,9 +26,7 @@ Route::get('/partnership', function () {
     return Inertia::render('Partnership');
 })->name('partnership');
 
-Route::get('/gallery', function () {
-    return Inertia::render('Gallery');
-})->name('gallery');
+Route::resource('gallery', GalleryController::class);
 
 Route::get('/news', function () {
     return Inertia::render('News');
