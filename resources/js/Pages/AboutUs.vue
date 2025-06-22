@@ -145,7 +145,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                     <h1 class="uppercase text-warning font-semibold text-3xl mb-4 tracking-wide animate-glow italic">
                         Principal's Message
                     </h1>
-                    <div class="w-24 h-1 bg-white mb-6"></div>
+                    <div class="w-24 h-1 bg-warning mb-6"></div>
 
                     <p class="text-lightlabel text-lg font-semibold italic">
                         “Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est.”
