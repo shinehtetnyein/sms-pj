@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AlumniController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\ImageTypeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -52,6 +54,8 @@ Route::get('/file/{path}', function($path){
 })->name('file')->where('path', '.*');
 
 Route::middleware('auth')->group(function () {
+    Route::resource('image_type', ImageTypeController::class);
+    Route::resource('alumni', controller: AlumniController::class);
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

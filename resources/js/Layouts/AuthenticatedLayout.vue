@@ -12,9 +12,9 @@ const showingNavigationDropdown = ref(false);
 
 <template>
     <div>
-        <div class="min-h-screen bg-gray-100">
+        <div class="min-h-screen bg-white">
             <nav
-                class="border-b border-gray-100 bg-white"
+                class="border-warning border-b-2 bg-white"
             >
                 <!-- Primary Navigation Menu -->
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -22,22 +22,24 @@ const showingNavigationDropdown = ref(false);
                         <div class="flex">
                             <!-- Logo -->
                             <div class="flex shrink-0 items-center">
-                                <Link :href="route('dashboard')">
-                                    <ApplicationLogo
-                                        class="block h-9 w-auto fill-current text-gray-800"
-                                    />
-                                </Link>
+                                Logo
                             </div>
 
                             <!-- Navigation Links -->
                             <div
-                                class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex"
+                                class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex flex-row items-center"
                             >
                                 <NavLink
-                                    :href="route('dashboard')"
-                                    :active="route().current('dashboard')"
+                                    :href="route('image_type.index')"
+                                    :active="route().current('image_type.index')"
                                 >
-                                    Dashboard
+                                    Image Types
+                                </NavLink>
+                                <NavLink
+                                    :href="route('alumni.index')"
+                                    :active="route().current('alumni.index')"
+                                >
+                                    Alumni
                                 </NavLink>
                             </div>
                         </div>
@@ -140,11 +142,17 @@ const showingNavigationDropdown = ref(false);
                     class="sm:hidden"
                 >
                     <div class="space-y-1 pb-3 pt-2">
-                        <ResponsiveNavLink
+                        <!-- <ResponsiveNavLink
                             :href="route('dashboard')"
                             :active="route().current('dashboard')"
                         >
                             Dashboard
+                        </ResponsiveNavLink> -->
+                        <ResponsiveNavLink
+                            :href="route('image_type.index')"
+                            :active="route().current('image_type.index')"
+                        >
+                            Image Types
                         </ResponsiveNavLink>
                     </div>
 
