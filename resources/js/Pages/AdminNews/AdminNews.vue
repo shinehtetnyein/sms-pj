@@ -131,6 +131,14 @@ function all_check_fn(){
     }
 }
 
+function formatDate(dateStr) {
+    const date = new Date(dateStr);
+    const day = String(date.getDate()).padStart(2, '0');       // e.g. 25
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // e.g. 06
+    const year = String(date.getFullYear());         // e.g. 25
+    return `${day}/${month}/${year}`;
+}
+
 </script>
 <template>
     <Head title="Event" />
@@ -215,8 +223,8 @@ function all_check_fn(){
                                             <img class="w-14 h-14 rounded-full shadow-md shadow-primary_hover mx-auto" :src="event.image ? 'file/' + event.image : 'images/camera.png'" alt="Photo">
                                         </th>
                                         <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ event.title }}</th>
-                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ event.from_date }}</th>
-                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ event.to_date }}</th>
+                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ formatDate(event.from_date) }}</th>
+                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ formatDate(event.to_date) }}</th>
                                         <td class="px-6 py-3">
                                             <div class="flex items-center justify-center space-x-2">
                                                 <button @click="_modal_open('edit', event)" class="text-warning hover:text-warning_hover rounded-lg focus:outline-none" type="button">
