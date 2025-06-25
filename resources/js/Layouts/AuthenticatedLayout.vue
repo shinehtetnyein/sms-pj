@@ -41,6 +41,12 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Alumni
                                 </NavLink>
+                                <NavLink
+                                    :href="route('gallery.index')"
+                                    :active="route().current('gallery.index')"
+                                >
+                                    Gallery
+                                </NavLink>
                             </div>
                         </div>
 

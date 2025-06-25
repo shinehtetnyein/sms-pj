@@ -15,7 +15,12 @@ const props = defineProps({
 const selectedType = ref(props.filter);
 
 function filterImages(){
-    router.get(route('gallery.index'), { image_type_id: selectedType.value }, { preserveState: true, preserveScroll: true })
+    router.get(route('user_gallery'), {
+        image_type_id: selectedType.value
+    }, {
+        preserveState: true,
+        preserveScroll: true
+    });
 }
 
 </script>
@@ -64,40 +69,19 @@ function filterImages(){
                         />
                     </div>
                 </div>
-
-                <!-- Gallery Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
-                    <!-- <div v-for="image in images.data" :key="image.id" class="bg-background rounded-lg overflow-hidden shadow-md shadow-black hover:shadow-lg hover:shadow-primary transition">
-                        <img :src="`/storage/${image.path}`" :alt="image.image_type" class="w-full h-48 object-cover">
-                    </div> -->
-                    <div class="bg-background rounded-lg overflow-hidden shadow-md shadow-black hover:shadow-lg hover:shadow-primary transition">
-                        <img src="/images/sample.jpg" alt="sample" class="w-full h-48 object-cover">
-                    </div>
-                    <div class="bg-background rounded-lg overflow-hidden shadow-md shadow-black hover:shadow-lg hover:shadow-primary transition">
-                        <img src="/images/sample.jpg" alt="sample" class="w-full h-48 object-cover">
-                    </div>
-                    <div class="bg-background rounded-lg overflow-hidden shadow-md shadow-black hover:shadow-lg hover:shadow-primary transition">
-                        <img src="/images/sample.jpg" alt="sample" class="w-full h-48 object-cover">
-                    </div>
-                    <div class="bg-background rounded-lg overflow-hidden shadow-md shadow-black hover:shadow-lg hover:shadow-primary transition">
-                        <img src="/images/sample.jpg" alt="sample" class="w-full h-48 object-cover">
-                    </div>
-                    <div class="bg-background rounded-lg overflow-hidden shadow-md shadow-black hover:shadow-lg hover:shadow-primary transition">
-                        <img src="/images/sample.jpg" alt="sample" class="w-full h-48 object-cover">
-                    </div>
-                    <div class="bg-background rounded-lg overflow-hidden shadow-md shadow-black hover:shadow-lg hover:shadow-primary transition">
-                        <img src="/images/sample.jpg" alt="sample" class="w-full h-48 object-cover">
-                    </div>
-                    <div class="bg-background rounded-lg overflow-hidden shadow-md shadow-black hover:shadow-lg hover:shadow-primary transition">
-                        <img src="/images/sample.jpg" alt="sample" class="w-full h-48 object-cover">
-                    </div>
-                    <div class="bg-background rounded-lg overflow-hidden shadow-md shadow-black hover:shadow-lg hover:shadow-primary transition">
-                        <img src="/images/sample.jpg" alt="sample" class="w-full h-48 object-cover">
-                    </div>
+                <div v-if="images.data.length === 0" class="text-md font-medium text-lightlabel p-3 bg-primary rounded-lg w-1/4">
+                    Not found...
                 </div>
-
-                <!-- Pagination -->
-                <Pagination :items="images" class="mt-6" />
+                <div v-else>
+                    <!-- Gallery Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <div v-for="image in images.data" :key="image.id" class="bg-white rounded-lg overflow-hidden shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition">
+                            <img :src="route('file', image.image_path)" :alt="image.image_type" class="w-full h-48 object-cover">
+                        </div>
+                    </div>
+                    <!-- Pagination -->
+                    <Pagination :items="images" class="mt-6" />
+                </div>
             </div>
         </section>
 

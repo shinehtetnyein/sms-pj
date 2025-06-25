@@ -57,9 +57,9 @@ onUnmounted(() => {
                         <NavLink :href="route('academic')" :active="route().current('academic')">Academic Programs</NavLink>
                         <NavLink :href="route('admission')" :active="route().current('admission')">Admissions</NavLink>
                         <NavLink :href="route('partnership')" :active="route().current('partnership')">Partnerships</NavLink>
-                        <NavLink :href="route('gallery.index')" :active="route().current('gallery.index')">Gallery</NavLink>
+                        <NavLink :href="route('user_gallery')" :active="route().current('user_gallery')">Gallery</NavLink>
                         <NavLink :href="route('event.index')" :active="route().current('event.index')">News & Events</NavLink>
-                        <NavLink :href="route('alumni')" :active="route().current('alumni')">Alumni</NavLink>
+                        <NavLink :href="route('user_alumni')" :active="route().current('user_alumni')">Alumni</NavLink>
                         <NavLink :href="route('contact')" :active="route().current('contact')">Contact Us</NavLink>
                     </div>
                 </SlideTransition>
@@ -71,9 +71,9 @@ onUnmounted(() => {
                     <NavLink :href="route('academic')" :active="route().current('academic')">Academic Programs</NavLink>
                     <NavLink :href="route('admission')" :active="route().current('admission')">Admissions</NavLink>
                     <NavLink :href="route('partnership')" :active="route().current('partnership')">Partnerships</NavLink>
-                    <NavLink :href="route('gallery.index')" :active="route().current('gallery.index')">Gallery</NavLink>
+                    <NavLink :href="route('user_gallery')" :active="route().current('user_gallery')">Gallery</NavLink>
                     <NavLink :href="route('event.index')" :active="route().current('event.index')">News & Events</NavLink>
-                    <NavLink :href="route('alumni')" :active="route().current('alumni')">Alumni</NavLink>
+                    <NavLink :href="route('user_alumni')" :active="route().current('user_alumni')">Alumni</NavLink>
                     <NavLink :href="route('contact')" :active="route().current('contact')">Contact Us</NavLink>
                 </div>
             </div>

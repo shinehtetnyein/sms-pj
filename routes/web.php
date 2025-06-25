@@ -5,44 +5,25 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ImageTypeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserAlumniController;
+use App\Http\Controllers\UserGalleryController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome');
-})->name('home');
-
-Route::get('/about', function () {
-    return Inertia::render('AboutUs');
-})->name('about');
-
-Route::get('/academic', function () {
-    return Inertia::render('Academic');
-})->name('academic');
-
-Route::get('/admission', function () {
-    return Inertia::render('Admission');
-})->name('admission');
-
-Route::get('/partnership', function () {
-    return Inertia::render('Partnership');
-})->name('partnership');
-
-Route::resource('gallery', GalleryController::class);
+Route::get('/', fn() => Inertia::render('Welcome'))->name('home');
+Route::get('/about', fn() => Inertia::render('AboutUs'))->name('about');
+Route::get('/academic', fn() => Inertia::render('Academic'))->name('academic');
+Route::get('/admission', fn() => Inertia::render('Admission'))->name('admission');
+Route::get('/partnership', fn() => Inertia::render('Partnership'))->name('partnership');
+Route::get('user_gallery', [UserGalleryController::class, 'index'])->name('user_gallery');
 Route::resource('event', EventController::class);
+Route::get('/user_alumni', [UserAlumniController::class, 'index'])->name('user_alumni');
+Route::get('/contact', fn() => Inertia::render('Contact'))->name('contact');
 
-Route::get('/alumni', function () {
-    return Inertia::render('Alumni');
-})->name('alumni');
-
-Route::get('/contact', function () {
-    return Inertia::render('Contact');
-})->name('contact');
-
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+// Route::get('/dashboard', function () {
+//     return Inertia::render('Dashboard');
+// })->middleware(['auth', 'verified'])->name('dashboard');
 
 //file
 Route::get('/file/{path}', function($path){
@@ -56,6 +37,7 @@ Route::get('/file/{path}', function($path){
 Route::middleware('auth')->group(function () {
     Route::resource('image_type', ImageTypeController::class);
     Route::resource('alumni', controller: AlumniController::class);
+    Route::resource('gallery', GalleryController::class);
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

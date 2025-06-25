@@ -4,18 +4,9 @@ import GuestLayout from '@/Layouts/GuestLayout.vue'
 import { Head } from '@inertiajs/vue3'
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 
-const alumni = [
-    { photo: '/images/sample1.jpg', student_name: 'Aung Aung', position: 'Engineer', description: 'Works at XYZ' },
-    { photo: '/images/sample.jpg', student_name: 'Mya Mya', position: 'Scientist', description: 'Researcher at ABC' },
-    { photo: '/images/sample3.jpg', student_name: 'Ko Ko', position: 'Developer', description: 'Building apps' },
-    { photo: '/images/sample.jpg', student_name: 'Su Su', position: 'Designer', description: 'UX specialist' },
-    { photo: '/images/sample.jpg', student_name: 'Su Su', position: 'Designer', description: 'UX specialist' },
-    { photo: '/images/sample.jpg', student_name: 'Su Su', position: 'Designer', description: 'UX specialist' },
-    { photo: '/images/sample.jpg', student_name: 'Su Su', position: 'Designer', description: 'UX specialist' },
-    { photo: '/images/sample.jpg', student_name: 'Su Su', position: 'Designer', description: 'UX specialist' },
-    { photo: '/images/sample.jpg', student_name: 'Su Su', position: 'Designer', description: 'UX specialist' },
-  // add more alumni...
-]
+const props = defineProps({
+    alumnis : Object,
+});
 
 const scrollContainer = ref(null);
 let scrollInterval;
@@ -104,18 +95,19 @@ onUnmounted(() => {
                         @mouseleave="resumeScroll"
                     >
                         <div
-                            v-for="(alum, index) in alumni"
+                            v-for="(alumni, index) in alumnis"
                             :key="index"
                             class="min-w-[250px] bg-white rounded-lg p-4 flex flex-col items-center text-center shadow-lg shadow-danger"
                         >
-                            <div class="w-24 h-24 rounded-full overflow-hidden shadow-md shadow-primary mb-2">
-                                <img :src="alum.photo" alt="Alumni Photo" class="w-full h-full object-cover">
+                            <div class="w-24 h-24 rounded-full overflow-hidden shadow-md shadow-primary mb-4">
+                                <img :src="alumni.photo ? route('file', alumni.photo) : '/images/profile.png'" alt="Alumni Photo" class="w-full h-full object-cover">
                             </div>
-                            <h3 class="text-primary font-semibold text-sm">
-                                {{ alum.student_name }} <span class="text-danger">({{ alum.position }})</span>
+                            <h3 class="text-primary font-semibold text-sm mb-1">
+                                {{ alumni.student_name }}
                             </h3>
-                            <p class="text-xs text-darklabel mt-1">
-                                {{ alum.description }}
+                            <h4 class="text-danger font-semibold text-sm mb-1">({{ alumni.position }})</h4>
+                            <p class="text-xs text-darklabel">
+                                {{ alumni.description }}
                             </p>
                         </div>
                     </div>

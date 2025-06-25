@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('galleries', function (Blueprint $table) {
             $table->id();
             $table->string('image_path');
-            $table->foreignIdFor(ImageType::class)->nullable()->constrained()->nullOnDelete();
+            $table->foreignIdFor(ImageType::class)->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }
