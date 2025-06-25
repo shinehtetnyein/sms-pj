@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\NewsRequest;
 use App\Models\Event;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class EventController extends Controller
@@ -12,27 +14,20 @@ class EventController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $today = Carbon::today()->toDateString();
+        $news = Event::query();
 
-        $ongoing = Event::whereDate('from_date', '<=', $today)
-                        ->whereDate('to_date', '>=', $today)
-                        ->orderBy('from_date', 'asc')
-                        ->paginate(6);
+        $news->when($request->search_item, fn($q, $v) => $q
+            ->where('title', 'LIKE', "%{$v}%"));
 
-        $upcoming = Event::whereDate('from_date', '>', $today)
-                        ->orderBy('from_date', 'asc')
-                        ->paginate(6);
+        $_news = $news->paginate(10);
+        $exists = Event::exists();
 
-        $past = Event::whereDate('to_date', '<', $today)
-                    ->orderBy('from_date', 'desc')
-                    ->paginate(6);
-
-        return Inertia::render('News', [
-            'ongoing' => $ongoing,
-            'upcoming' => $upcoming,
-            'past' => $past
+        return Inertia::render('AdminNews/AdminNews', [
+            'news' => $_news,
+            'exists' => $exists,
+            'search_item' => $request->search_item,
         ]);
     }
 
@@ -47,9 +42,13 @@ class EventController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(NewsRequest $request)
     {
-        //
+        $path = $request->image ? Storage::disk('upload')->put('news', $request->image) : null;
+        $validatedData = $request->validated();
+        $validatedData['image'] = $path;
+        Event::create($validatedData);
+        return to_route('event.index')->with('message', 'Created Successfully!');
     }
 
     /**
@@ -71,16 +70,54 @@ class EventController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Event $event)
+    public function update(NewsRequest $request, $id)
     {
-        //
+        $news = Event::find($id);
+        if ($request->image) {
+            if ($request->image != $news->image) {
+                $path = Storage::disk('upload')->put('news', $request->image);
+                $old = $news->image;
+                if ($old) {
+                    Storage::disk('upload')->delete($old);
+                }
+            } else {
+                $path = $request->image;
+            }
+        } else {
+            $path = $news->image;
+        }
+        $validatedData = $request->validated();
+        $validatedData['image'] = $path;
+        $news->update($validatedData);
+        return to_route('event.index')->with('message', 'Updated Successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Event $event)
+    public function destroy($event, Request $request)
     {
-        //
+        switch ($event) {
+            case 'all':
+                Event::each(function ($event) {
+                    if ($event->image) {
+                        Storage::disk('upload')->delete($event->image);
+                    }
+                    $event->delete();
+                });
+                break;
+
+            default:
+                $search_id = $event == 'param' ? $request->selected_ids : [$event];
+                $events = Event::whereIn('id', $search_id)->get();
+                foreach ($events as $event) {
+                    if ($event->image) {
+                        Storage::disk('upload')->delete($event->image);
+                    }
+                    $event->delete();
+                }
+                break;
+        }
+        return to_route('event.index')->with('message', 'Deleted Successfully!');
     }
 }

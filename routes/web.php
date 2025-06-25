@@ -6,6 +6,7 @@ use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ImageTypeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserAlumniController;
+use App\Http\Controllers\UserEventController;
 use App\Http\Controllers\UserGalleryController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -16,8 +17,8 @@ Route::get('/about', fn() => Inertia::render('AboutUs'))->name('about');
 Route::get('/academic', fn() => Inertia::render('Academic'))->name('academic');
 Route::get('/admission', fn() => Inertia::render('Admission'))->name('admission');
 Route::get('/partnership', fn() => Inertia::render('Partnership'))->name('partnership');
-Route::get('user_gallery', [UserGalleryController::class, 'index'])->name('user_gallery');
-Route::resource('event', EventController::class);
+Route::get('/user_gallery', [UserGalleryController::class, 'index'])->name('user_gallery');
+Route::get('/user_event', [UserEventController::class, 'index'])->name('user_event');
 Route::get('/user_alumni', [UserAlumniController::class, 'index'])->name('user_alumni');
 Route::get('/contact', fn() => Inertia::render('Contact'))->name('contact');
 
@@ -35,6 +36,7 @@ Route::get('/file/{path}', function($path){
 })->name('file')->where('path', '.*');
 
 Route::middleware('auth')->group(function () {
+    Route::resource('event', EventController::class);
     Route::resource('image_type', ImageTypeController::class);
     Route::resource('alumni', controller: AlumniController::class);
     Route::resource('gallery', GalleryController::class);

@@ -13,7 +13,7 @@ const props = defineProps({
 
 function formatDate(dateStr){
     const date = new Date(dateStr);
-    return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 </script>
@@ -51,8 +51,8 @@ function formatDate(dateStr){
                 <div>
                     <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Ongoing Events</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                        <!-- <div v-for="event in props.ongoing.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
-                            <img :src="`/storage/${event.image}`" alt="Event Image" class="w-full h-48 object-cover">
+                        <div v-for="event in props.ongoing.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
+                            <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
                             <div class="p-4">
                                 <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
                                 <p class="text-sm text-danger italic mb-1">
@@ -60,39 +60,6 @@ function formatDate(dateStr){
                                 </p>
                                 <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> {{ event.location }}</p>
                                 <p class="text-sm text-darklabel">{{ event.description }}</p>
-                            </div>
-                        </div> -->
-                        <div class="bg-white rounded-lg shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition overflow-hidden">
-                            <img src="/images/sample.jpg" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">Title</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    From Date - To Date | From Time - To Time
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> This is the location.</p>
-                                <p class="text-sm text-darklabel">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At iusto, iste ipsum rerum voluptatum veniam perferendis porro et harum ut dolor neque minus totam quo quisquam, repellendus provident consequuntur doloribus.</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-lg shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition overflow-hidden">
-                            <img src="/images/sample.jpg" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">Title</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    From Date - To Date | From Time - To Time
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> This is the location.</p>
-                                <p class="text-sm text-darklabel">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At iusto, iste ipsum rerum voluptatum veniam perferendis porro et harum ut dolor neque minus totam quo quisquam, repellendus provident consequuntur doloribus.</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-lg shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition overflow-hidden">
-                            <img src="/images/sample.jpg" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">Title</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    From Date - To Date | From Time - To Time
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> This is the location.</p>
-                                <p class="text-sm text-darklabel">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At iusto, iste ipsum rerum voluptatum veniam perferendis porro et harum ut dolor neque minus totam quo quisquam, repellendus provident consequuntur doloribus.</p>
                             </div>
                         </div>
                     </div>
@@ -104,8 +71,8 @@ function formatDate(dateStr){
                 <div class="mt-12">
                     <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Upcoming Events</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                        <!-- <div v-for="event in props.upcoming.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
-                            <img :src="`/storage/${event.image}`" alt="Event Image" class="w-full h-48 object-cover">
+                        <div v-for="event in props.upcoming.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
+                            <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
                             <div class="p-4">
                                 <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
                                 <p class="text-sm text-danger italic mb-1">
@@ -113,39 +80,6 @@ function formatDate(dateStr){
                                 </p>
                                 <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> {{ event.location }}</p>
                                 <p class="text-sm text-darklabel">{{ event.description }}</p>
-                            </div>
-                        </div> -->
-                        <div class="bg-white rounded-lg shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition overflow-hidden">
-                            <img src="/images/sample.jpg" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">Title</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    From Date - To Date | From Time - To Time
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> This is the location.</p>
-                                <p class="text-sm text-darklabel">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At iusto, iste ipsum rerum voluptatum veniam perferendis porro et harum ut dolor neque minus totam quo quisquam, repellendus provident consequuntur doloribus.</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-lg shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition overflow-hidden">
-                            <img src="/images/sample.jpg" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">Title</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    From Date - To Date | From Time - To Time
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> This is the location.</p>
-                                <p class="text-sm text-darklabel">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At iusto, iste ipsum rerum voluptatum veniam perferendis porro et harum ut dolor neque minus totam quo quisquam, repellendus provident consequuntur doloribus.</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-lg shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition overflow-hidden">
-                            <img src="/images/sample.jpg" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">Title</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    From Date - To Date | From Time - To Time
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> This is the location.</p>
-                                <p class="text-sm text-darklabel">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At iusto, iste ipsum rerum voluptatum veniam perferendis porro et harum ut dolor neque minus totam quo quisquam, repellendus provident consequuntur doloribus.</p>
                             </div>
                         </div>
                     </div>
@@ -157,8 +91,8 @@ function formatDate(dateStr){
                 <div class="mt-12">
                     <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Past Events</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                        <!-- <div v-for="event in props.past.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
-                            <img :src="`/storage/${event.image}`" alt="Event Image" class="w-full h-48 object-cover">
+                        <div v-for="event in props.past.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
+                            <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
                             <div class="p-4">
                                 <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
                                 <p class="text-sm text-danger italic mb-1">
@@ -166,39 +100,6 @@ function formatDate(dateStr){
                                 </p>
                                 <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> {{ event.location }}</p>
                                 <p class="text-sm text-darklabel">{{ event.description }}</p>
-                            </div>
-                        </div> -->
-                        <div class="bg-white rounded-lg shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition overflow-hidden">
-                            <img src="/images/sample.jpg" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">Title</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    From Date - To Date | From Time - To Time
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> This is the location.</p>
-                                <p class="text-sm text-darklabel">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At iusto, iste ipsum rerum voluptatum veniam perferendis porro et harum ut dolor neque minus totam quo quisquam, repellendus provident consequuntur doloribus.</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-lg shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition overflow-hidden">
-                            <img src="/images/sample.jpg" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">Title</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    From Date - To Date | From Time - To Time
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> This is the location.</p>
-                                <p class="text-sm text-darklabel">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At iusto, iste ipsum rerum voluptatum veniam perferendis porro et harum ut dolor neque minus totam quo quisquam, repellendus provident consequuntur doloribus.</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-lg shadow-md shadow-primary hover:shadow-lg hover:shadow-primary transition overflow-hidden">
-                            <img src="/images/sample.jpg" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">Title</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    From Date - To Date | From Time - To Time
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> This is the location.</p>
-                                <p class="text-sm text-darklabel">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At iusto, iste ipsum rerum voluptatum veniam perferendis porro et harum ut dolor neque minus totam quo quisquam, repellendus provident consequuntur doloribus.</p>
                             </div>
                         </div>
                     </div>

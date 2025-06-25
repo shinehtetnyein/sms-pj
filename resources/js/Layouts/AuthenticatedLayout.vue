@@ -47,6 +47,12 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Gallery
                                 </NavLink>
+                                <NavLink
+                                    :href="route('event.index')"
+                                    :active="route().current('event.index')"
+                                >
+                                    News & Events
+                                </NavLink>
                             </div>
                         </div>
 

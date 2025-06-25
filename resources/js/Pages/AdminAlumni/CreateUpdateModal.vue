@@ -122,7 +122,6 @@ import { ref } from 'vue';
                                 </ValidateTransition>
                             </div>
                             <TextareaInput
-                                type="text"
                                 id="description"
                                 v-model="form.description"
                                 class="mt-1 block w-full"
