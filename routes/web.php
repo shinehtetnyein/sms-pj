@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AlumniController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ImageTypeController;
@@ -20,7 +21,8 @@ Route::get('/partnership', fn() => Inertia::render('Partnership'))->name('partne
 Route::get('/user_gallery', [UserGalleryController::class, 'index'])->name('user_gallery');
 Route::get('/user_event', [UserEventController::class, 'index'])->name('user_event');
 Route::get('/user_alumni', [UserAlumniController::class, 'index'])->name('user_alumni');
-Route::get('/contact', fn() => Inertia::render('Contact'))->name('contact');
+Route::get('/contact', [ContactController::class, 'index'])->name('contact');
+Route::post('/send_mail', [ContactController::class, 'mail'])->name('send_mail');
 
 // Route::get('/dashboard', function () {
 //     return Inertia::render('Dashboard');

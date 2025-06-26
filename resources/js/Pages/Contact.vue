@@ -1,25 +1,32 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import GuestLayout from '@/Layouts/GuestLayout.vue'
-import { Head } from '@inertiajs/vue3'
+import { Head, useForm, usePage } from '@inertiajs/vue3'
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import ValidateTransition from '@/Transitions/ValidateTransition.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import InputError from '@/Components/InputError.vue';
 import TextInput from '@/Components/TextInput.vue';
 import TextareaInput from '@/Components/TextareaInput.vue';
+import AlertTransition from '@/Transitions/AlertTransition.vue';
 
-const form = ref({
-    email: '',
-    subject: '',
-    message: ''
-})
+const page = usePage();
+
+const form = useForm({
+    email : '',
+    subject : '',
+    message : '',
+});
 
 function submitForm() {
-    // Handle form submission (can integrate with Inertia post / axios)
-    console.log('Form submitted:', form.value)
-    alert('Your message has been sent!')
-    form.value = { email: '', subject: '', message: '' }
+    form.post(route('send_mail'), {
+        onSuccess: () => {
+            form.reset();
+            setTimeout(() => {
+                page.props.flash.message = null;
+            }, 3000);
+        }
+    });
 }
 
 </script>
@@ -78,7 +85,7 @@ function submitForm() {
                             <div class="flex items-center gap-1">
                                 <InputLabel for="email" value="Your Email" />
                                 <ValidateTransition>
-                                    <!-- <InputError :message="form.errors.email" /> -->
+                                    <InputError :message="form.errors.email" />
                                 </ValidateTransition>
                             </div>
                             <TextInput
@@ -96,7 +103,7 @@ function submitForm() {
                             <div class="flex items-center gap-1">
                                 <InputLabel for="subject" value="Subject" />
                                 <ValidateTransition>
-                                    <!-- <InputError :message="form.errors.subject" /> -->
+                                    <InputError :message="form.errors.subject" />
                                 </ValidateTransition>
                             </div>
                             <TextInput
@@ -114,7 +121,7 @@ function submitForm() {
                             <div class="flex items-center gap-1">
                                 <InputLabel for="message" value="Message" />
                                 <ValidateTransition>
-                                    <!-- <InputError :message="form.errors.message" /> -->
+                                    <InputError :message="form.errors.message" />
                                 </ValidateTransition>
                             </div>
                             <TextareaInput
@@ -126,7 +133,16 @@ function submitForm() {
                                 required
                             />
                         </div>
-                        <PrimaryButton type="submit">Send Message</PrimaryButton>
+                        <div class="flex flex-row gap-2 items-center">
+                            <PrimaryButton type="submit">Send Message</PrimaryButton>
+                            <AlertTransition>
+                                <div v-if="$page.props.flash.message" class="z-50">
+                                    <div class="p-3 text-sm text-lightlabel rounded-lg bg-success shadow-md shadow-primary">
+                                        <span class="font-arial font-semibold">{{ $page.props.flash.message }}</span>
+                                    </div>
+                                </div>
+                            </AlertTransition>
+                        </div>
                     </form>
                 </div>
             </div>
