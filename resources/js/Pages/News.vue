@@ -47,63 +47,66 @@ function formatDate(dateStr){
             <div class="max-w-screen-xl mx-auto">
                 <h1 class="text-3xl font-semibold text-primary uppercase mb-6 text-center">Our Events</h1>
                 <!-- Ongoing Events -->
-                <!-- <div v-if="props.ongoing.data.length"> -->
-                <div>
-                    <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Ongoing Events</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                        <div v-for="event in props.ongoing.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
-                            <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    {{ formatDate(event.from_date) }} - {{ formatDate(event.to_date) }} | {{ event.time }}
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> {{ event.location }}</p>
-                                <p class="text-sm text-darklabel">{{ event.description }}</p>
+                <div v-if="props.ongoing.data.length">
+                    <div>
+                        <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Ongoing Events</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                            <div v-for="event in props.ongoing.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
+                                <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
+                                    <p class="text-sm text-danger italic mb-1">
+                                        {{ formatDate(event.from_date) }} - {{ formatDate(event.to_date) }} | {{ event.time }}
+                                    </p>
+                                    <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> {{ event.location }}</p>
+                                    <p class="text-sm text-darklabel">{{ event.description }}</p>
+                                </div>
                             </div>
                         </div>
+                        <Pagination :items="props.ongoing" class="mt-6" />
                     </div>
-                    <Pagination :items="props.ongoing" class="mt-6" />
                 </div>
 
                 <!-- Upcoming Events -->
-                <!-- <div v-if="props.upcoming.data.length" class="mt-12"> -->
-                <div class="mt-12">
-                    <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Upcoming Events</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                        <div v-for="event in props.upcoming.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
-                            <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    {{ formatDate(event.from_date) }} - {{ formatDate(event.to_date) }} | {{ event.time }}
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> {{ event.location }}</p>
-                                <p class="text-sm text-darklabel">{{ event.description }}</p>
+                <div v-if="props.upcoming.data.length" class="mt-12">
+                    <div class="mt-12">
+                        <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Upcoming Events</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                            <div v-for="event in props.upcoming.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
+                                <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
+                                    <p class="text-sm text-danger italic mb-1">
+                                        {{ formatDate(event.from_date) }} - {{ formatDate(event.to_date) }} | {{ event.time }}
+                                    </p>
+                                    <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> {{ event.location }}</p>
+                                    <p class="text-sm text-darklabel">{{ event.description }}</p>
+                                </div>
                             </div>
                         </div>
+                        <Pagination :items="props.upcoming" class="mt-6" />
                     </div>
-                    <Pagination :items="props.upcoming" class="mt-6" />
                 </div>
 
                 <!-- Past Events -->
-                <!-- <div v-if="props.past.data.length" class="mt-12"> -->
-                <div class="mt-12">
-                    <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Past Events</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                        <div v-for="event in props.past.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
-                            <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
-                            <div class="p-4">
-                                <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
-                                <p class="text-sm text-danger italic mb-1">
-                                    {{ formatDate(event.from_date) }} - {{ formatDate(event.to_date) }} | {{ event.time }}
-                                </p>
-                                <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> {{ event.location }}</p>
-                                <p class="text-sm text-darklabel">{{ event.description }}</p>
+                <div v-if="props.past.data.length" class="mt-12">
+                    <div class="mt-12">
+                        <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Past Events</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                            <div v-for="event in props.past.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
+                                <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
+                                    <p class="text-sm text-danger italic mb-1">
+                                        {{ formatDate(event.from_date) }} - {{ formatDate(event.to_date) }} | {{ event.time }}
+                                    </p>
+                                    <p class="text-sm text-darklabel mb-1"><strong>Location:</strong> {{ event.location }}</p>
+                                    <p class="text-sm text-darklabel">{{ event.description }}</p>
+                                </div>
                             </div>
                         </div>
+                        <Pagination :items="props.past" class="mt-6" />
                     </div>
-                    <Pagination :items="props.past" class="mt-6" />
                 </div>
             </div>
         </section>

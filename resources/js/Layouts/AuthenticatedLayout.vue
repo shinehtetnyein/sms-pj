@@ -53,6 +53,24 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     News & Events
                                 </NavLink>
+                                <NavLink
+                                    :href="route('class_type.index')"
+                                    :active="route().current('class_type.index')"
+                                >
+                                    Class Types
+                                </NavLink>
+                                <NavLink
+                                    :href="route('unit_owner.index')"
+                                    :active="route().current('unit_owner.index')"
+                                >
+                                    Unit Owners
+                                </NavLink>
+                                <NavLink
+                                    :href="route('program.index')"
+                                    :active="route().current('program.index')"
+                                >
+                                    Academic Programs
+                                </NavLink>
                             </div>
                         </div>
 
@@ -165,6 +183,42 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('image_type.index')"
                         >
                             Image Types
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('alumni.index')"
+                            :active="route().current('alumni.index')"
+                        >
+                            Alumni
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('gallery.index')"
+                            :active="route().current('gallery.index')"
+                        >
+                            Gallery
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('event.index')"
+                            :active="route().current('event.index')"
+                        >
+                            News & Events
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('class_type.index')"
+                            :active="route().current('class_type.index')"
+                        >
+                            Class Types
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('unit_owner.index')"
+                            :active="route().current('unit_owner.index')"
+                        >
+                            Unit Owners
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('program.index')"
+                            :active="route().current('program.index')"
+                        >
+                            Academic Programs
                         </ResponsiveNavLink>
                     </div>
 

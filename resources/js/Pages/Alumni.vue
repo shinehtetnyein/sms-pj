@@ -14,17 +14,17 @@ let scrollInterval;
 const startScroll = () => {
     scrollInterval = setInterval(() => {
         if (scrollContainer.value) {
-            scrollContainer.value.scrollLeft += 1
-            // reset to start if scrolled to end
-            if (
-                scrollContainer.value.scrollLeft >=
-                scrollContainer.value.scrollWidth - scrollContainer.value.clientWidth
-            ) {
-                scrollContainer.value.scrollLeft = 0
+            scrollContainer.value.scrollLeft += 1;
+
+            const maxScroll = scrollContainer.value.scrollWidth / 2;
+
+            // Reset smoothly when reaching half (i.e., end of first duplicate)
+            if (scrollContainer.value.scrollLeft >= maxScroll) {
+                scrollContainer.value.scrollLeft -= maxScroll;
             }
         }
-    }, 5) // adjust speed
-}
+    }, 5); // adjust speed
+};
 
 const pauseScroll = () => {
     clearInterval(scrollInterval)
@@ -88,28 +88,31 @@ onUnmounted(() => {
                 </p>
 
                 <div class="relative">
+                    <!-- Loop two times for seamless infinite scroll -->
                     <div
                         ref="scrollContainer"
                         class="flex flex-nowrap gap-4 overflow-x-auto no-scrollbar py-4"
                         @mouseenter="pauseScroll"
                         @mouseleave="resumeScroll"
                     >
-                        <div
-                            v-for="(alumni, index) in alumnis"
-                            :key="index"
-                            class="min-w-[250px] bg-white rounded-lg p-4 flex flex-col items-center text-center shadow-lg shadow-danger"
-                        >
-                            <div class="w-24 h-24 rounded-full overflow-hidden shadow-md shadow-primary mb-4">
-                                <img :src="alumni.photo ? route('file', alumni.photo) : '/images/profile.png'" alt="Alumni Photo" class="w-full h-full object-cover">
+                        <template v-for="i in 2">
+                            <div
+                                v-for="(alumni, index) in alumnis"
+                                :key="`${i}-${index}`"
+                                class="min-w-[250px] bg-white rounded-lg p-4 flex flex-col items-center text-center shadow-lg shadow-danger"
+                            >
+                                <div class="w-24 h-24 rounded-full overflow-hidden shadow-md shadow-primary mb-4">
+                                    <img :src="alumni.photo ? route('file', alumni.photo) : '/images/profile.png'" alt="Alumni Photo" class="w-full h-full object-cover">
+                                </div>
+                                <h3 class="text-primary font-semibold text-sm mb-1">
+                                    {{ alumni.student_name }}
+                                </h3>
+                                <h4 class="text-danger font-semibold text-sm mb-1">({{ alumni.position }})</h4>
+                                <p class="text-xs text-darklabel">
+                                    {{ alumni.description }}
+                                </p>
                             </div>
-                            <h3 class="text-primary font-semibold text-sm mb-1">
-                                {{ alumni.student_name }}
-                            </h3>
-                            <h4 class="text-danger font-semibold text-sm mb-1">({{ alumni.position }})</h4>
-                            <p class="text-xs text-darklabel">
-                                {{ alumni.description }}
-                            </p>
-                        </div>
+                        </template>
                     </div>
                 </div>
             </div>
