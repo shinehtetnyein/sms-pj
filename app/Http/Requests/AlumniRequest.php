@@ -24,8 +24,10 @@ class AlumniRequest extends FormRequest
         $photo_rule = (is_string($this->photo) || $this->photo == null) ? '' : 'file|mimes:png,jpg,jpeg|max:5120';
         return [
             'student_name' => 'required',
-            'position' => 'required',
+            'position' => 'nullable',
             'description' => 'required',
+            'year' => 'required',
+            'major_id' => 'required',
             'photo' => $photo_rule,
         ];
     }

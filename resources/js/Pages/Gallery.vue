@@ -40,7 +40,7 @@ function filterImages(){
                         <span class="text-warning animate-glow">Our Gallery</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur necessitatibus maxime quisquam perferendis? Sequi harum laudantium magni veritatis. Quasi, saepe vitae! Iste sequi quasi possimus neque, rem eius error ratione!
+                        Take a glimpse into life at Victoria University College - from vibrant campus events and student activities to academic highlights and everyday moments that make our community unique.
                     </p>
                 </div>
             </div>

@@ -14,19 +14,19 @@ class ClassTypeSeeder extends Seeder
      */
     public function run(): void
     {
-        Schema::disableForeignKeyConstraints();
-        ClassType::truncate();
-        Schema::enableForeignKeyConstraints();
+        // Schema::disableForeignKeyConstraints();
+        // ClassType::truncate();
+        // Schema::enableForeignKeyConstraints();
 
-        $columns = ['id', 'name'];
-        $items = [
-            [1, 'Computing'],
-            [2, 'Engineering'],
-            [3, 'Business'],
-        ];
+        // $columns = ['id', 'name'];
+        // $items = [
+        //     [1, 'Foundation'],
+        //     [2, 'Year1'],
+        //     [3, 'Year2'],
+        // ];
 
-        foreach ($items as $key => $item) {
-            ClassType::create(array_combine($columns, $item));
-        }
+        // foreach ($items as $key => $item) {
+        //     ClassType::create(array_combine($columns, $item));
+        // }
     }
 }

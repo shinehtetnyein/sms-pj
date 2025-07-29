@@ -26,8 +26,8 @@ class ProgramController extends Controller
             ->when($request->unit_search, fn($q, $v) => $q
             ->where('unit_owner_id', $v));
 
-        $programs = $query->with('class_type', 'unit_owner')->paginate(10);
-        $class_types = ClassType::get();
+        $programs = $query->with('class_type.major', 'unit_owner')->paginate(10);
+        $class_types = ClassType::with('major')->get();
         $unit_owners = UnitOwner::get();
         $exists = Program::exists();
 

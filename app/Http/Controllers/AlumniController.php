@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AlumniRequest;
 use App\Models\Alumni;
+use App\Models\Major;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -19,13 +20,19 @@ class AlumniController extends Controller
 
         $alumnis->when($request->search_item, fn($q, $v) => $q
             ->where('student_name', 'LIKE', '%'. $v .'%')
-            ->orWhere('position', 'LIKE', '%' . $v .'%'));
+            ->orWhere('position', 'LIKE', '%' . $v .'%')
+            ->orWhereHas('major', function ($q2) use ($v) {
+                $q2->where('name', 'LIKE', '%' . $v . '%');
+            }));
 
-        $_alumnis = $alumnis->paginate(10);
+        $majors = Major::get();
+
+        $_alumnis = $alumnis->with('major')->paginate(10);
         $exists = Alumni::exists();
 
         return Inertia::render('AdminAlumni/AdminAlumni', [
             'alumnis' => $_alumnis,
+            'majors' => $majors,
             'exists' => $exists,
             'search_item' => $request->search_item,
         ]);

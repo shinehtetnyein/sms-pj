@@ -25,8 +25,11 @@ class ClassTypeRequest extends FormRequest
         return [
             'name' => [
                 'required',
-                Rule::unique('class_types', 'name')->ignore($this->class_type_id),
+                Rule::unique('class_types')->where(function ($query) {
+                    return $query->where('major_id', $this->major_id);
+                })->ignore($this->class_type_id),
             ],
+            'major_id' => 'required',
         ];
     }
 

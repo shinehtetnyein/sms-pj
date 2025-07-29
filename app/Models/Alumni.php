@@ -6,5 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Alumni extends Model
 {
-    //
+    public function major(){
+        return $this->belongsTo(Major::class);
+    }
 }

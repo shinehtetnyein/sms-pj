@@ -6,6 +6,7 @@ import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import ValidateTransition from '@/Transitions/ValidateTransition.vue';
 
 defineProps({
     canResetPassword: {
@@ -39,32 +40,41 @@ const submit = () => {
                 {{ status }}
             </div>
             <form @submit.prevent="submit" class="space-y-5">
-                <!-- Email -->
                 <div>
-                    <InputLabel for="email" value="Email" class="text-darklabel mb-1 block" />
+                    <div class="flex items-center gap-1">
+                        <InputLabel for="email" value="Email" />
+                        <ValidateTransition>
+                            <InputError :message="form.errors.email" />
+                        </ValidateTransition>
+                    </div>
                     <TextInput
-                        id="email"
                         type="email"
-                        class="mt-1 block w-full rounded-md"
+                        id="email"
                         v-model="form.email"
+                        class="mt-1 block w-full"
+                        @input="form.clearErrors('email')"
                         required
                         autofocus
                         autocomplete="username"
                     />
-                    <InputError class="mt-1 text-danger text-sm" :message="form.errors.email" />
                 </div>
-                <!-- Password -->
+
                 <div>
-                    <InputLabel for="password" value="Password" class="text-darklabel mb-1 block" />
+                    <div class="flex items-center gap-1">
+                        <InputLabel for="password" value="Passport" />
+                        <ValidateTransition>
+                            <InputError :message="form.errors.password" />
+                        </ValidateTransition>
+                    </div>
                     <TextInput
-                        id="password"
                         type="password"
-                        class="mt-1 block w-full rounded-md"
+                        id="password"
+                        class="mt-1 block w-full"
+                        @input="form.clearErrors('password')"
                         v-model="form.password"
                         required
                         autocomplete="current-password"
                     />
-                    <InputError class="mt-1 text-danger text-sm" :message="form.errors.password" />
                 </div>
                 <!-- Remember Me -->
                 <div class="flex items-center">

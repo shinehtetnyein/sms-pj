@@ -175,13 +175,13 @@ function all_check_fn(){
                                         <input type="text" v-model="search" id="program_search" class="font-arial bg-white border border-border text-darklabel text-sm rounded-lg focus:ring-primary focus:border-primary_hover block w-full pl-10 p-2" placeholder="Search">
                                     </div>
                                     <div class="relative w-1/3 mt-1">
-                                        <SelectInput
-                                            id="class_search"
+                                        <select
+                                            class="font-arial border-border bg-panel mt-1 block w-full text-label focus:border-primary focus:ring-primary rounded-md shadow-sm font-medium text-medium"
                                             v-model="class_search"
-                                            :value="class_types"
-                                            nameProp="name"
-                                            default_option="Choose Class Type"
-                                        />
+                                        >
+                                            <option value="" class="text-label font-arial text-sm">Choose Class Type with Major...</option>
+                                            <option v-for="v in class_types" class="text-label font-arial text-sm" :value="v.id" :key="v.id">{{ v.name + ' - ' + v.major.name }}</option>
+                                        </select>
                                     </div>
                                     <div class="relative w-1/3 mt-1">
                                         <SelectInput
@@ -225,7 +225,7 @@ function all_check_fn(){
                                         <th scope="col" class="px-6 py-3">Unit Owner</th>
                                         <th scope="col" class="px-6 py-3">Unit No</th>
                                         <th scope="col" class="px-6 py-3">Unit Title</th>
-                                        <th scope="col" class="px-6 py-3">Class Type</th>
+                                        <th scope="col" class="px-6 py-3">Class Type / Major</th>
                                         <th scope="col" class="px-6 py-3">Actions</th>
                                     </tr>
                                 </thead>
@@ -243,7 +243,7 @@ function all_check_fn(){
                                         </th>
                                         <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.unit_no }}</th>
                                         <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.unit_title }}</th>
-                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.class_type.name }}</th>
+                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.class_type.name + ' - ' + program.class_type.major.name }}</th>
                                         <td class="px-6 py-3">
                                             <div class="flex items-center justify-center space-x-2">
                                                 <button @click="_modal_open('edit', program)" class="text-warning hover:text-warning_hover rounded-lg focus:outline-none" type="button">

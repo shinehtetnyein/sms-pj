@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ClassTypeRequest;
 use App\Models\ClassType;
+use App\Models\Major;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -15,12 +16,13 @@ class ClassTypeController extends Controller
     public function index(Request $request)
     {
         $class_types = ClassType::when($request->search_item, fn($q, $v) => $q
-            ->where('name', 'LIKE', '%'. $v .'%'))->paginate(10);
+            ->where('name', 'LIKE', '%'. $v .'%'))->with('major')->paginate(10);
 
         $exists = ClassType::exists();
 
         return Inertia::render('ClassType/ClassType', [
             'class_types' => $class_types,
+            'majors' => Major::get(),
             'exists' => $exists,
             'search_item' => $request->search_item,
         ]);

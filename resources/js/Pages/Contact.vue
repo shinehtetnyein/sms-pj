@@ -46,7 +46,7 @@ function submitForm() {
                         <span class="text-warning animate-glow">Get in touch with us!</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur necessitatibus maxime quisquam perferendis? Sequi harum laudantium magni veritatis. Quasi, saepe vitae! Iste sequi quasi possimus neque, rem eius error ratione!
+                        Have questions or need more information? Our team at Victoria University College is here to help. Reach out to us anytime - we're just a message away.
                     </p>
                 </div>
             </div>
@@ -71,8 +71,8 @@ function submitForm() {
 
                     <!-- Info -->
                     <div class="text-lightlabel text-sm space-y-2">
-                        <p><strong class="text-warning">Address:</strong> 123 Example Street, Yangon, Myanmar</p>
-                        <p><strong class="text-warning">Phone:</strong> +95 9 123456789</p>
+                        <p><strong class="text-warning">Address:</strong> No. (19/B), U Tun Myat Street, Tarmwe Township, Yangon, Myanmar</p>
+                        <p><strong class="text-warning">Phone:</strong> +959 954383133, +959 5104748</p>
                         <p><strong class="text-warning">Email:</strong> info@example.com</p>
                     </div>
                 </div>

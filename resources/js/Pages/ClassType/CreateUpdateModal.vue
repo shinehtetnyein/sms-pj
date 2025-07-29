@@ -10,6 +10,7 @@ import { ref } from 'vue';
 
     const props = defineProps({
         state: String,
+        majors: Object,
         class_type: Object,
     })
 
@@ -20,6 +21,7 @@ import { ref } from 'vue';
     const form = useForm({
         _method : props.state == 'edit' ? 'patch' : '',
         class_type_id : props.class_type ? props.class_type.id : null,
+        major_id: props.class_type ? props.class_type.major_id : '',
         name : props.class_type ? props.class_type.name : '',
         state: props.state,
     })
@@ -68,6 +70,22 @@ import { ref } from 'vue';
                                 placeholder="Fill up class type..."
                                 @input="form.clearErrors('name')"
                                 required
+                            />
+                        </div>
+                        <div class="col-span-1">
+                            <div class="flex items-center gap-1">
+                                <InputLabel for="major" value="Major" />
+                                <ValidateTransition>
+                                    <InputError :message="form.errors.major_id" />
+                                </ValidateTransition>
+                            </div>
+                            <SelectInput
+                                id="major_id"
+                                v-model="form.major_id"
+                                :value="majors"
+                                nameProp="name"
+                                default_option="Choose Major"
+                                @change="form.clearErrors('major_id')"
                             />
                         </div>
                     </div>

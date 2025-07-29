@@ -36,22 +36,16 @@ const showingNavigationDropdown = ref(false);
                                     Image Types
                                 </NavLink>
                                 <NavLink
-                                    :href="route('alumni.index')"
-                                    :active="route().current('alumni.index')"
-                                >
-                                    Alumni
-                                </NavLink>
-                                <NavLink
                                     :href="route('gallery.index')"
                                     :active="route().current('gallery.index')"
                                 >
                                     Gallery
                                 </NavLink>
                                 <NavLink
-                                    :href="route('event.index')"
-                                    :active="route().current('event.index')"
+                                    :href="route('major.index')"
+                                    :active="route().current('major.index')"
                                 >
-                                    News & Events
+                                    Major
                                 </NavLink>
                                 <NavLink
                                     :href="route('class_type.index')"
@@ -70,6 +64,18 @@ const showingNavigationDropdown = ref(false);
                                     :active="route().current('program.index')"
                                 >
                                     Academic Programs
+                                </NavLink>
+                                <NavLink
+                                    :href="route('alumni.index')"
+                                    :active="route().current('alumni.index')"
+                                >
+                                    Alumni
+                                </NavLink>
+                                <NavLink
+                                    :href="route('event.index')"
+                                    :active="route().current('event.index')"
+                                >
+                                    News & Events
                                 </NavLink>
                             </div>
                         </div>

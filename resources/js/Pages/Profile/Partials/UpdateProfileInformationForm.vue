@@ -3,6 +3,7 @@ import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
+import ValidateTransition from '@/Transitions/ValidateTransition.vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 
 defineProps({
@@ -39,34 +40,37 @@ const form = useForm({
             class="mt-6 space-y-6"
         >
             <div>
-                <InputLabel for="name" value="Name" />
-
+                <div class="flex items-center gap-1">
+                    <InputLabel for="name" value="Name" />
+                    <ValidateTransition>
+                        <InputError :message="form.errors.name" />
+                    </ValidateTransition>
+                </div>
                 <TextInput
-                    id="name"
                     type="text"
-                    class="mt-1 block w-full"
+                    id="name"
                     v-model="form.name"
+                    class="mt-1 block w-full"
+                    @input="form.clearErrors('name')"
                     required
-                    autofocus
-                    autocomplete="name"
                 />
-
-                <InputError class="mt-2" :message="form.errors.name" />
             </div>
 
             <div>
-                <InputLabel for="email" value="Email" />
-
+                <div class="flex items-center gap-1">
+                    <InputLabel for="email" value="Email" />
+                    <ValidateTransition>
+                        <InputError :message="form.errors.email" />
+                    </ValidateTransition>
+                </div>
                 <TextInput
-                    id="email"
                     type="email"
-                    class="mt-1 block w-full"
+                    id="email"
                     v-model="form.email"
+                    class="mt-1 block w-full"
+                    @input="form.clearErrors('email')"
                     required
-                    autocomplete="username"
                 />
-
-                <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
             <div v-if="mustVerifyEmail && user.email_verified_at === null">

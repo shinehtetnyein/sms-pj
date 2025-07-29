@@ -14,6 +14,7 @@ import { calcIndex } from '@/Composables/calcIndex';
 
 const props = defineProps({
     alumnis: Object,
+    majors: Object,
     search_item: String,
     exists: Boolean,
 })
@@ -198,6 +199,8 @@ function all_check_fn(){
                                         <th scope="col" class="px-6 py-3">Photo</th>
                                         <th scope="col" class="px-6 py-3">Student Name</th>
                                         <th scope="col" class="px-6 py-3">Position</th>
+                                        <th scope="col" class="px-6 py-3">Major</th>
+                                        <th scope="col" class="px-6 py-3">Year</th>
                                         <th scope="col" class="px-6 py-3">Actions</th>
                                     </tr>
                                 </thead>
@@ -215,6 +218,8 @@ function all_check_fn(){
                                         </th>
                                         <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ alumni.student_name }}</th>
                                         <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ alumni.position }}</th>
+                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ alumni.major.name }}</th>
+                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ alumni.year }}</th>
                                         <td class="px-6 py-3">
                                             <div class="flex items-center justify-center space-x-2">
                                                 <button @click="_modal_open('edit', alumni)" class="text-warning hover:text-warning_hover rounded-lg focus:outline-none" type="button">
@@ -241,7 +246,7 @@ function all_check_fn(){
             </div>
         </section>
         <ModalTransition>
-            <CreateUpdateModal v-if="modal_open" @modal_close="modal_close" :state="state" :alumni="alumni" />
+            <CreateUpdateModal v-if="modal_open" @modal_close="modal_close" :state="state" :alumni="alumni" :majors="majors" />
             <ConfirmModal v-if="confirm_modal_open" @modal_close="confirm_modal_close" @delete="alumni_del(alumni.id)" />
         </ModalTransition>
     </AuthenticatedLayout>

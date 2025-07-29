@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Major;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,7 +16,9 @@ return new class extends Migration
             $table->id();
             $table->string('photo')->nullable();
             $table->string('student_name');
-            $table->string('position');
+            $table->foreignIdFor(Major::class)->nullable()->constrained()->nullOnDelete();
+            $table->integer('year');
+            $table->string('position')->nullable();
             $table->text('description');
             $table->timestamps();
         });

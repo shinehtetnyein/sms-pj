@@ -14,6 +14,7 @@ import { calcIndex } from '@/Composables/calcIndex';
 
 const props = defineProps({
     class_types: Object,
+    majors: Object,
     search_item: String,
     exists: Boolean,
 })
@@ -196,6 +197,7 @@ function all_check_fn(){
                                         </th>
                                         <th scope="col" class="px-6 py-3">ID</th>
                                         <th scope="col" class="px-6 py-3">Name</th>
+                                        <th scope="col" class="px-6 py-3">Major</th>
                                         <th scope="col" class="px-6 py-3">Actions</th>
                                     </tr>
                                 </thead>
@@ -209,6 +211,7 @@ function all_check_fn(){
                                         </td>
                                         <td scope="row" class="px-6 py-3">{{ calculated(index) }}</td>
                                         <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ class_type.name }}</th>
+                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ class_type.major.name }}</th>
                                         <td class="px-6 py-3">
                                             <div class="flex items-center justify-center space-x-2">
                                                 <button @click="_modal_open('edit', class_type)" class="text-warning hover:text-warning_hover rounded-lg focus:outline-none" type="button">
@@ -235,7 +238,7 @@ function all_check_fn(){
             </div>
         </section>
         <ModalTransition>
-            <CreateUpdateModal v-if="modal_open" @modal_close="modal_close" :state="state" :class_type="class_type" />
+            <CreateUpdateModal v-if="modal_open" @modal_close="modal_close" :state="state" :class_type="class_type" :majors="majors" />
             <ConfirmModal v-if="confirm_modal_open" @modal_close="confirm_modal_close" @delete="class_type_del(class_type.id)" />
         </ModalTransition>
     </AuthenticatedLayout>

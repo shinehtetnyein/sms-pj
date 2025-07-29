@@ -15,8 +15,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             ImageTypeSeeder::class,
-            ClassTypeSeeder::class,
-            ProgramSeeder::class,
+            // ClassTypeSeeder::class,
+            MajorSeeder::class,
+            UserSeeder::class,
+            // ProgramSeeder::class,
         ]);
     }
 }

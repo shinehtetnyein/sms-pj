@@ -14,6 +14,7 @@ import { ref } from 'vue';
     const props = defineProps({
         state: String,
         alumni: Object,
+        majors: Object,
     })
 
     const page = usePage();
@@ -27,6 +28,8 @@ import { ref } from 'vue';
         student_name : props.alumni ? props.alumni.student_name : '',
         position : props.alumni ? props.alumni.position : '',
         description : props.alumni ? props.alumni.description : '',
+        year: props.alumni ? props.alumni.year : '',
+        major_id : props.alumni ? props.alumni.major_id : '',
         state: props.state,
     })
 
@@ -111,6 +114,38 @@ import { ref } from 'vue';
                                 class="mt-1 block w-full"
                                 placeholder="Fill up Position..."
                                 @input="form.clearErrors('position')"
+                                required
+                            />
+                        </div>
+                        <div class="col-span-1">
+                            <div class="flex items-center gap-1">
+                                <InputLabel for="major" value="Major" />
+                                <ValidateTransition>
+                                    <InputError :message="form.errors.major_id" />
+                                </ValidateTransition>
+                            </div>
+                            <SelectInput
+                                id="major_id"
+                                v-model="form.major_id"
+                                :value="majors"
+                                nameProp="name"
+                                default_option="Choose Major"
+                                @change="form.clearErrors('major_id')"
+                            />
+                        </div>
+                        <div class="col-span-1">
+                            <div class="flex items-center gap-1">
+                                <InputLabel for="year" value="Year" />
+                                <ValidateTransition>
+                                    <InputError :message="form.errors.year" />
+                                </ValidateTransition>
+                            </div>
+                            <TextInput
+                                type="number"
+                                v-model="form.year"
+                                class="mt-1 block w-full"
+                                placeholder="Which Year?..."
+                                @input="form.clearErrors('year')"
                                 required
                             />
                         </div>

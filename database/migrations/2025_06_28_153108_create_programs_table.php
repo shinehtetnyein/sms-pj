@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('programs', function (Blueprint $table) {
             $table->id();
-            $table->string('unit_no');
+            $table->integer('unit_no');
             $table->string('unit_title');
             $table->text('description');
             $table->foreignIdFor(ClassType::class)->constrained()->cascadeOnDelete();

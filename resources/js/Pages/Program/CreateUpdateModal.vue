@@ -117,13 +117,14 @@ import { ref } from 'vue';
                                     <InputError :message="form.errors.class_type_id" />
                                 </ValidateTransition>
                             </div>
-                            <SelectInput
-                                :value="class_types"
+                            <select
+                                class="font-arial border-border bg-panel mt-1 block w-full text-label focus:border-primary focus:ring-primary rounded-md shadow-sm font-medium text-medium"
                                 v-model="form.class_type_id"
-                                nameProp="name"
-                                default_option="Choose Class Type"
                                 @change="form.clearErrors('class_type_id')"
-                            />
+                            >
+                                <option value="" class="text-label font-arial text-sm">Select Class Type with Major...</option>
+                                <option v-for="v in class_types" class="text-label font-arial text-sm" :value="v.id" :key="v.id">{{ v.name + ' - ' + v.major.name }}</option>
+                            </select>
                         </div>
                         <div class="col-span-1">
                             <div class="flex items-center gap-1">

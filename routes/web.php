@@ -7,6 +7,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ImageTypeController;
+use App\Http\Controllers\MajorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\UnitOwnerController;
@@ -49,6 +50,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('program', ProgramController::class);
     Route::resource('class_type', ClassTypeController::class);
     Route::resource('unit_owner', UnitOwnerController::class);
+    Route::resource('major', MajorController::class);
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
