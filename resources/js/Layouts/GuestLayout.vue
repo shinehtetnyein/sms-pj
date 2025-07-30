@@ -35,7 +35,7 @@ onUnmounted(() => {
                 <a href="#" class="flex items-center space-x-3">
                     <img
                         src="/images/vuc.jpg"
-                        alt="Victoria University College Logo"
+                        alt="Victoria Unity College Logo"
                         class="w-20 h-auto object-cover"
                     />
                 </a>
@@ -95,7 +95,7 @@ onUnmounted(() => {
                     <div class="col-span-1">
                         <img
                             src="/images/vuc.jpg"
-                            alt="Victoria University College Logo"
+                            alt="Victoria Unity College Logo"
                             class="w-20 h-auto object-cover"
                         />
                         <p class="mt-2 font-semibold text-sm text-darklabel font-arial">

@@ -57,7 +57,7 @@ onUnmounted(() => {
                 <div class="max-w-2xl font-arial">
                     <h1 class="text-3xl font-semibold mb-2 uppercase flex flex-col gap-1">
                         <span class="text-white">Welcome To</span>
-                        <span class="text-warning animate-glow">Victoria University College</span>
+                        <span class="text-warning animate-glow">Victoria Unity College</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
                         Learning should be an enjoyable and engaging experience, fostering a lifelong love of discovery. The beautiful thing about learning is nobody can take it away from you. Success is not a secret. It is the result of preparation, hard work, and learning from failure.
@@ -155,8 +155,8 @@ onUnmounted(() => {
                             </div>
                             <h2 class="text-lg font-semibold text-primary">Foundation Programmes</h2>
                         </div>
-                        <p class="text-sm text-darklabel">A foundation program is a one-year preparatory course designed to help students transition from secondary school to university-level studies.</p>
-                        <p class="text-sm text-darklabel my-3">It provides additional academic and language support, particularly for students who may not meet the direct entry requirements for a university degree program.</p>
+                        <p class="text-sm text-darklabel">A foundation program is a one-year preparatory course designed to help students transition from secondary school to college-level studies.</p>
+                        <p class="text-sm text-darklabel my-3">It provides additional academic and language support, particularly for students who may not meet the direct entry requirements for a college degree program.</p>
                         <p class="text-sm text-darklabel">These programs focus on developing essential skills like critical thinking, research, and study skills, as well as providing subject-specific knowledge relevant to the intended degree course.</p>
                     </div>
                 </div>

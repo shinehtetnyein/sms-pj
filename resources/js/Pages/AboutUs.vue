@@ -20,7 +20,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                         <span class="text-warning animate-glow">Who We are</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        Victoria Unity College (VUC), formerly Victoria University College, is an independent college established in 2012. It offers BTEC HND programs with Pearson and South Essex College, and top-up degrees with the University of Wolverhampton. Located in Yangon, Myanmar, VUC fosters academic excellence, critical thinking, and global awareness. VUC alumni work across sectors like construction, business, IT, and telecommunications.
+                        Victoria Unity College (VUC), formerly Victoria Unity College, is an independent college established in 2012. It offers BTEC HND programs with Pearson and South Essex College, and top-up degrees with the University of Wolverhampton. Located in Yangon, Myanmar, VUC fosters academic excellence, critical thinking, and global awareness. VUC alumni work across sectors like construction, business, IT, and telecommunications.
                     </p>
                 </div>
             </div>
@@ -41,14 +41,14 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                     <div class="bg-white p-8 rounded-2xl shadow-lg shadow-black transform hover:scale-105 transition-all duration-500 w-full md:w-2/3 mb-10 ml-auto">
                         <h1 class="uppercase text-darklabel font-bold text-3xl tracking-wide mb-2">Our Mission</h1>
                         <p class="text-primary text-md italic font-semibold">
-                            “Victoria University College aims to be the leading university for students, providing them with an excellent practice-based education. As the first private university in Myanmar, VUC needs to collaborate with universities all over the world and exchange knowledge, as we believe that our students must enjoy their learning in order to enjoy success.”
+                            “Victoria Unity College aims to be the leading college for students, providing them with an excellent practice-based education. As the first private college in Myanmar, VUC needs to collaborate with universities all over the world and exchange knowledge, as we believe that our students must enjoy their learning in order to enjoy success.”
                         </p>
                     </div>
                     <!-- Vision -->
                     <div class="bg-white p-8 rounded-2xl shadow-lg shadow-black transform hover:scale-105 transition-all duration-500 w-full md:w-2/3 mt-10 mr-auto">
                         <h1 class="uppercase text-primary font-bold text-3xl tracking-wide mb-2">Our Vision</h1>
                         <p class="text-darklabel text-md italic font-semibold">
-                            "We aim to be Myanmar's leading and most professional university - dynamic, creative, and globally connected. We nurture a vibrant academic environment where students thrive through career readiness, personal growth, and lifelong learning. With innovative and dedicated staff, and strong partnerships, we drive positive change in our communities, both locally and internationally."
+                            "We aim to be Myanmar's leading and most professional college - dynamic, creative, and globally connected. We nurture a vibrant academic environment where students thrive through career readiness, personal growth, and lifelong learning. With innovative and dedicated staff, and strong partnerships, we drive positive change in our communities, both locally and internationally."
                         </p>
                     </div>
                 </div>
@@ -172,13 +172,13 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                     <div class="w-24 h-1 bg-warning mb-6"></div>
 
                     <p class="text-lightlabel text-lg italic mb-3">
-                        Welcome to Victoria University College. The Victoria University College (VUC) is an Independent educational establishment and is the pioneer, for the very first private University College in Myanmar.
+                        Welcome to Victoria Unity College. The Victoria Unity College (VUC) is an Independent educational establishment and is the pioneer, for the very first private College in Myanmar.
                     </p>
                     <p class="text-lightlabel text-lg italic">
-                        VUC focus on quality and excellence. Staff, students and parents take pride in having contributed to the Victoria University College's reputation as a research-led university.
+                        VUC focus on quality and excellence. Staff, students and parents take pride in having contributed to the Victoria Unity College's reputation as a research-led college.
                     </p>
                     <p class="text-lightlabel text-lg italic my-3">
-                        VUC is also known for the excellence of its teaching. We must elevate VUC's status as a Myanmar university to become a truly global university. We have developed deep ties with universities worldwide.
+                        VUC is also known for the excellence of its teaching. We must elevate VUC's status as a Myanmar College to become a truly global college. We have developed deep ties with universities worldwide.
                     </p>
                     <p class="text-lightlabel text-lg italic">
                         We welcome you to enjoy success by studying at VUC.
@@ -192,7 +192,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                     <div class="w-24 h-1 bg-warning mb-6"></div>
 
                     <p class="text-lightlabel text-lg italic">
-                        Welcome to Victoria University College. We strive to create a disciplined yet engaging learning environment for all Victoria University Students, where they can thrive and develop into responsible young adults.
+                        Welcome to Victoria Unity College. We strive to create a disciplined yet engaging learning environment for all Victoria Unity Students, where they can thrive and develop into responsible young adults.
                     </p>
                     <p class="text-lightlabel text-lg font-semibold italic my-3">
                         We will do everything possible to provide:
@@ -219,7 +219,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                     Quality Policy
                 </h1>
                 <p class="text-lightlabel text-md leading-relaxed max-w-4xl mx-auto bg-black/40 p-6 rounded-md text-left">
-                    At Victoria University College (VUC), our ongoing commitment is to deliver high-quality, professional, and efficient services that meet the expectations of our learners and stakeholders. We strive for excellence through continuous improvement, aiming to enhance long-term sustainability and organizational success.
+                    At Victoria Unity College (VUC), our ongoing commitment is to deliver high-quality, professional, and efficient services that meet the expectations of our learners and stakeholders. We strive for excellence through continuous improvement, aiming to enhance long-term sustainability and organizational success.
                     <br /><br />
                     The Management Team demonstrates strong leadership and accountability in establishing, implementing, and maintaining both the Quality Management System (QMS) and the Educational Organization Management System (EOMS).
                     <br /><br />
@@ -230,7 +230,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                     Our Quality System is regularly monitored, evaluated, and refined under the guidance of Top Management, with transparent communication across all departments.
                 </p>
                 <div class="mt-6 text-lightlabel font-semibold">
-                    - Managing Director, Victoria University College
+                    - Managing Director, Victoria Unity College
                 </div>
             </div>
         </section>

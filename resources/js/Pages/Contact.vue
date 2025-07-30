@@ -46,7 +46,7 @@ function submitForm() {
                         <span class="text-warning animate-glow">Get in touch with us!</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        Have questions or need more information? Our team at Victoria University College is here to help. Reach out to us anytime - we're just a message away.
+                        Have questions or need more information? Our team at Victoria Unity College is here to help. Reach out to us anytime - we're just a message away.
                     </p>
                 </div>
             </div>

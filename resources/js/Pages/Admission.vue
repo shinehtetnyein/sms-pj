@@ -20,7 +20,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                         <span class="text-warning animate-glow">Check out our admission process</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        At Victoria University College, we are committed to providing a clear and supportive admission experience. Whether you're a new student or a transfer applicant, our process is designed to guide you every step of the way toward joining our academic community.
+                        At Victoria Unity College, we are committed to providing a clear and supportive admission experience. Whether you're a new student or a transfer applicant, our process is designed to guide you every step of the way toward joining our academic community.
                     </p>
                 </div>
             </div>

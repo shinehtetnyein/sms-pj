@@ -20,7 +20,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                         <span class="text-warning animate-glow">Our Partners</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        At Victoria University College, we proudly collaborate with a diverse network of industry leaders, academic institutions, and global organizations to enhance learning opportunities and real-world experience for our students.
+                        At Victoria Unity College, we proudly collaborate with a diverse network of industry leaders, academic institutions, and global organizations to enhance learning opportunities and real-world experience for our students.
                     </p>
                 </div>
             </div>

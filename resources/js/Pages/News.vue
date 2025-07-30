@@ -33,7 +33,7 @@ function formatDate(dateStr){
                         <span class="text-warning animate-glow">News & Events</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        Stay up to date with the latest happenings at Victoria University College - from academic announcements and campus news to exciting events and student achievements.
+                        Stay up to date with the latest happenings at Victoria Unity College - from academic announcements and campus news to exciting events and student achievements.
                     </p>
                 </div>
             </div>

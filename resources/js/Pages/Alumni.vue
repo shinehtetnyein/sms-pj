@@ -49,7 +49,7 @@ watch([selectedMajor, search_year, search_student_name], debounce(function([new_
                         <span class="text-warning animate-glow">Every Story Has a Start</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        Every journey begins with a single step. At Victoria University College, we are proud to be the starting point for countless inspiring stories - where ambition meets opportunity and futures are shaped.
+                        Every journey begins with a single step. At Victoria Unity College, we are proud to be the starting point for countless inspiring stories - where ambition meets opportunity and futures are shaped.
                     </p>
                 </div>
             </div>
@@ -64,7 +64,7 @@ watch([selectedMajor, search_year, search_student_name], debounce(function([new_
             <div class="max-w-screen-xl mx-auto">
                 <h1 class="text-3xl font-semibold text-primary uppercase mb-4 text-center">Our Alumni</h1>
                 <p class="text-darklabel text-md text-center mb-6">
-                    “At Victoria University College, our alumni are a testament to the impact of quality education. They go on to lead, inspire, and make meaningful contributions across industries and communities - both locally and globally.”
+                    “At Victoria Unity College, our alumni are a testament to the impact of quality education. They go on to lead, inspire, and make meaningful contributions across industries and communities - both locally and globally.”
                 </p>
 
                 <!-- Filters -->

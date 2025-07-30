@@ -40,7 +40,7 @@ function filterImages(){
                         <span class="text-warning animate-glow">Our Gallery</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        Take a glimpse into life at Victoria University College - from vibrant campus events and student activities to academic highlights and everyday moments that make our community unique.
+                        Take a glimpse into life at Victoria Unity College - from vibrant campus events and student activities to academic highlights and everyday moments that make our community unique.
                     </p>
                 </div>
             </div>
