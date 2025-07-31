@@ -39,7 +39,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                 <!-- Steps -->
                 <div class="space-y-8">
                     <!-- Step 1 -->
-                    <div class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition p-6 relative">
+                    <!-- <div class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition p-6 relative">
                         <div class="absolute -top-4 -left-4 bg-warning text-primary font-bold rounded-full w-10 h-10 flex items-center justify-center">
                             1
                         </div>
@@ -47,10 +47,10 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                         <p class="text-darklabel text-sm">
                             Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis quibusdam quod voluptate blanditiis quae optio impedit a vel cumque accusamus ea unde praesentium, tenetur, exercitationem veritatis tempora sint numquam placeat?
                         </p>
-                    </div>
+                    </div> -->
 
                     <!-- Step 2 -->
-                    <div class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition p-6 relative">
+                    <!-- <div class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition p-6 relative">
                         <div class="absolute -top-4 -left-4 bg-warning text-primary font-bold rounded-full w-10 h-10 flex items-center justify-center">
                             2
                         </div>
@@ -58,18 +58,15 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                         <p class="text-darklabel text-sm">
                             Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda recusandae debitis eligendi magnam dolores, velit sit delectus deserunt eveniet voluptatibus nobis earum molestiae a. Repellendus ipsum sunt ducimus tempora magnam.
                         </p>
-                    </div>
+                    </div> -->
 
                     <!-- Step 3 -->
                     <div class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition p-6 relative">
-                        <div class="absolute -top-4 -left-4 bg-warning text-primary font-bold rounded-full w-10 h-10 flex items-center justify-center">
-                            3
-                        </div>
-                        <h2 class="text-lg font-semibold text-primary mb-2">Step 3: Download Admission Form</h2>
+                        <h2 class="text-lg font-semibold text-primary mb-2">Download Admission Form</h2>
                         <p class="text-darklabel text-sm mb-3">
                             Review the admission form carefully and submit the completed form to our admissions office.
                         </p>
-                        <a href="#" download class="inline-block bg-warning text-primary font-semibold px-4 py-2 rounded hover:bg-primary hover:text-warning transition">
+                        <a href="/files/vuc_form.pdf" target="_blank" download class="inline-block bg-warning text-primary font-semibold px-4 py-2 rounded hover:bg-primary hover:text-warning transition">
                             Download Admission Form Here!
                         </a>
                     </div>
