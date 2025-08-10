@@ -22,7 +22,11 @@ const showingNavigationDropdown = ref(false);
                         <div class="flex">
                             <!-- Logo -->
                             <div class="flex shrink-0 items-center">
-                                Logo
+                                <img
+                                    src="/images/vuc.jpg"
+                                    alt="Victoria Unity College Logo"
+                                    class="w-20 h-auto object-cover"
+                                />
                             </div>
 
                             <!-- Navigation Links -->

@@ -58,7 +58,7 @@ function filterImages(){
                         Our Activities
                     </h1>
 
-                    <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                    <div v-if="images.data.length" class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
                         <SelectInput
                             class="w-full sm:w-64"
                             :value="imageTypes"
@@ -69,8 +69,8 @@ function filterImages(){
                         />
                     </div>
                 </div>
-                <div v-if="images.data.length === 0" class="text-md font-medium text-lightlabel p-3 bg-primary rounded-lg w-1/4">
-                    Not found...
+                <div v-if="images.data.length == 0" class="bg-danger p-2 text-lightlabel font-arial rounded-md text-center text-lg font-semibold w-1/3 mx-auto uppercase">
+                    No Information
                 </div>
                 <div v-else>
                     <!-- Gallery Grid -->

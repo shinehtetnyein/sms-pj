@@ -108,7 +108,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-screen-xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-screen-xl mx-auto">
                 <!-- Wolverhampton University -->
                 <a href="https://www.wlv.ac.uk/" target="_blank" rel="noopener noreferrer"
                     class="bg-white rounded-2xl shadow-md shadow-danger p-6 relative hover:scale-105 transition-transform duration-300 group block">
@@ -146,7 +146,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                 </a>
 
                 <!-- BTEC -->
-                <a href="https://qualifications.pearson.com/en/about-us/qualification-brands/btec.html" target="_blank" rel="noopener noreferrer"
+                <!-- <a href="https://qualifications.pearson.com/en/about-us/qualification-brands/btec.html" target="_blank" rel="noopener noreferrer"
                     class="bg-white rounded-2xl shadow-md shadow-danger p-6 relative hover:scale-105 transition-transform duration-300 group block">
                     <div class="flex justify-center mb-4">
                         <img src="/images/btec.png" alt="BTEC" class="w-24 h-24 object-contain">
@@ -155,7 +155,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                     <p class="text-darklabel text-sm leading-relaxed">
                         BTEC qualifications offer hands-on, practical learning blended with academic theory in fields like business, IT, engineering, and healthcare, recognized by employers and universities worldwide.
                     </p>
-                </a>
+                </a> -->
             </div>
         </section>
         <section class="w-full bg-white font-arial py-16 px-4 relative overflow-hidden">

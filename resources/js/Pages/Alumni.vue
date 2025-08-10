@@ -63,12 +63,16 @@ watch([selectedMajor, search_year, search_student_name], debounce(function([new_
         <section class="w-full bg-lightlabel py-16 px-4 font-arial">
             <div class="max-w-screen-xl mx-auto">
                 <h1 class="text-3xl font-semibold text-primary uppercase mb-4 text-center">Our Alumni</h1>
-                <p class="text-darklabel text-md text-center mb-6">
+                <div v-if="alumnis.data.length == 0" class="bg-danger p-2 text-lightlabel font-arial rounded-md text-center text-lg font-semibold w-1/3 mx-auto uppercase">
+                    No Information
+                </div>
+
+                <p v-if="alumnis.data.length" class="text-darklabel text-md text-center mb-6">
                     “At Victoria Unity College, our alumni are a testament to the impact of quality education. They go on to lead, inspire, and make meaningful contributions across industries and communities - both locally and globally.”
                 </p>
 
                 <!-- Filters -->
-                <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto mb-6">
+                <div v-if="alumnis.data.length" class="flex flex-col sm:flex-row gap-2 w-full md:w-auto mb-6">
                     <SelectInput
                         class="w-full sm:w-64"
                         :value="majors"
@@ -91,7 +95,7 @@ watch([selectedMajor, search_year, search_student_name], debounce(function([new_
                 </div>
 
                 <!-- Alumni Cards Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div v-if="alumnis.data.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
                     <div
                         v-for="(alumni, index) in alumnis.data"
                         :key="index"
@@ -107,7 +111,7 @@ watch([selectedMajor, search_year, search_student_name], debounce(function([new_
                 </div>
 
                 <!-- Pagination Component -->
-                <Pagination :items="alumnis" class="mt-6" />
+                <Pagination v-if="alumnis.data.length" :items="alumnis" class="mt-6" />
             </div>
         </section>
     </GuestLayout>

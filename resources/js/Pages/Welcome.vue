@@ -215,7 +215,7 @@ onUnmounted(() => {
                 </p>
             </div>
 
-            <div class="max-w-screen-md mx-auto grid grid-cols-2 sm:grid-cols-4 gap-8 items-center justify-items-center">
+            <div class="max-w-screen-md mx-auto grid grid-cols-2 sm:grid-cols-3 gap-8 items-center justify-items-center">
                 <a href="https://www.wlv.ac.uk/" target="_blank" rel="noopener noreferrer">
                     <img src="images/wolverhampton.png" alt="Wolverhampton University"
                         class="h-28 object-contain p-2 bg-white rounded shadow-md shadow-primary hover:scale-105 transition-transform duration-300"/>
@@ -224,10 +224,10 @@ onUnmounted(() => {
                     <img src="images/pearson.png" alt="Pearson"
                         class="h-28 object-contain p-2 bg-white rounded shadow-md shadow-primary hover:scale-105 transition-transform duration-300"/>
                 </a>
-                <a href="https://qualifications.pearson.com/en/about-us/qualification-brands/btec.html" target="_blank" rel="noopener noreferrer">
+                <!-- <a href="https://qualifications.pearson.com/en/about-us/qualification-brands/btec.html" target="_blank" rel="noopener noreferrer">
                     <img src="images/btec.png" alt="BTEC"
                         class="h-28 object-contain p-2 bg-white rounded shadow-md shadow-primary hover:scale-105 transition-transform duration-300"/>
-                </a>
+                </a> -->
                 <a href="https://www.southessex.ac.uk/" target="_blank" rel="noopener noreferrer">
                     <img src="images/south_essex.jpg" alt="South Essex College"
                         class="h-28 object-contain p-2 bg-white rounded shadow-md shadow-primary hover:scale-105 transition-transform duration-300"/>

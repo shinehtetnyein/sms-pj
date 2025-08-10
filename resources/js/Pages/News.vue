@@ -46,12 +46,15 @@ function formatDate(dateStr){
         <section class="w-full bg-white font-arial py-16 px-4">
             <div class="max-w-screen-xl mx-auto">
                 <h1 class="text-3xl font-semibold text-primary uppercase mb-6 text-center">Our Events</h1>
+                <div v-if="ongoing.data.length == 0 && upcoming.data.length == 0 && past.data.length == 0" class="bg-danger p-2 text-lightlabel font-arial rounded-md text-center text-lg font-semibold w-1/3 mx-auto uppercase">
+                    No Information
+                </div>
                 <!-- Ongoing Events -->
-                <div v-if="props.ongoing.data.length">
+                <div v-if="ongoing.data.length">
                     <div>
                         <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Ongoing Events</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                            <div v-for="event in props.ongoing.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
+                            <div v-for="event in ongoing.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
                                 <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
                                 <div class="p-4">
                                     <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
@@ -63,16 +66,16 @@ function formatDate(dateStr){
                                 </div>
                             </div>
                         </div>
-                        <Pagination :items="props.ongoing" class="mt-6" />
+                        <Pagination :items="ongoing" class="mt-6" />
                     </div>
                 </div>
 
                 <!-- Upcoming Events -->
-                <div v-if="props.upcoming.data.length" class="mt-12">
+                <div v-if="upcoming.data.length" class="mt-12">
                     <div class="mt-12">
                         <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Upcoming Events</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                            <div v-for="event in props.upcoming.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
+                            <div v-for="event in upcoming.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
                                 <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
                                 <div class="p-4">
                                     <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
@@ -84,16 +87,16 @@ function formatDate(dateStr){
                                 </div>
                             </div>
                         </div>
-                        <Pagination :items="props.upcoming" class="mt-6" />
+                        <Pagination :items="upcoming" class="mt-6" />
                     </div>
                 </div>
 
                 <!-- Past Events -->
-                <div v-if="props.past.data.length" class="mt-12">
+                <div v-if="past.data.length" class="mt-12">
                     <div class="mt-12">
                         <h2 class="text-2xl font-semibold text-darklabel border-b-2 border-danger pb-2 mb-6">Past Events</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                            <div v-for="event in props.past.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
+                            <div v-for="event in past.data" :key="event.id" class="bg-white rounded-lg shadow-md shadow-danger hover:shadow-lg hover:shadow-danger transition overflow-hidden">
                                 <img :src="event.image ? route('file', event.image) : 'images/camera.png'" alt="Event Image" class="w-full h-48 object-cover">
                                 <div class="p-4">
                                     <h3 class="text-lg font-semibold text-primary mb-1">{{ event.title }}</h3>
@@ -105,7 +108,7 @@ function formatDate(dateStr){
                                 </div>
                             </div>
                         </div>
-                        <Pagination :items="props.past" class="mt-6" />
+                        <Pagination :items="past" class="mt-6" />
                     </div>
                 </div>
             </div>
