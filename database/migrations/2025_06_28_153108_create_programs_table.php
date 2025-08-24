@@ -17,6 +17,9 @@ return new class extends Migration
             $table->id();
             $table->integer('unit_no');
             $table->string('unit_title');
+            $table->string('unit_code');
+            $table->text('credit');
+            $table->text('level');
             $table->text('description');
             $table->foreignIdFor(ClassType::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(UnitOwner::class)->constrained()->cascadeOnDelete();

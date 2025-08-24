@@ -13,14 +13,15 @@ export default {
     theme: {
         extend: {
             animation: {
-                glow: 'glow 1s ease-in-out infinite',
+                glow: 'glow 1.5s ease-in-out infinite',
             },
             keyframes: {
                 glow: {
-                    '0%, 100%': { filter: 'drop-shadow(0 0 6px currentColor)' },
-                    '50%': { filter: 'drop-shadow(0 0 8px currentColor)' },
+                    '0%, 100%': { filter: 'drop-shadow(0 0 1.5px currentColor)' },
+                    '50%': { filter: 'drop-shadow(0 0 3px currentColor)' },
                 },
             },
+
             colors: {
                 background: 'var(--color-background)',
                 border: 'var(--color-border)',

@@ -25,6 +25,9 @@ import { ref } from 'vue';
         program_id : props.program ? props.program.id : null,
         unit_no : props.program ? props.program.unit_no : '',
         unit_title : props.program ? props.program.unit_title : '',
+        unit_code : props.program ? props.program.unit_code : '',
+        credit : props.program ? props.program.credit : '',
+        level : props.program ? props.program.level : '',
         description: props.program ? props.program.description : '',
         class_type_id : props.program ? props.program.class_type_id : '',
         unit_owner_id : props.program ? props.program.unit_owner_id : '',
@@ -94,6 +97,40 @@ import { ref } from 'vue';
                                 required
                             />
                         </div>
+                        <div class="col-span-1">
+                            <div class="flex items-center gap-1">
+                                <InputLabel for="unit_code" value="Unit Code" />
+                                <ValidateTransition>
+                                    <InputError :message="form.errors.unit_code" />
+                                </ValidateTransition>
+                            </div>
+                            <TextInput
+                                type="text"
+                                id="unit_code"
+                                v-model="form.unit_code"
+                                class="mt-1 block w-full"
+                                placeholder="Fill up Unit Code..."
+                                @input="form.clearErrors('unit_code')"
+                                required
+                            />
+                        </div>
+                        <div class="col-span-1">
+                            <div class="flex items-center gap-1">
+                                <InputLabel for="credit" value="Credit" />
+                                <ValidateTransition>
+                                    <InputError :message="form.errors.credit" />
+                                </ValidateTransition>
+                            </div>
+                            <TextInput
+                                type="text"
+                                id="credit"
+                                v-model="form.credit"
+                                class="mt-1 block w-full"
+                                placeholder="Fill up Credit..."
+                                @input="form.clearErrors('credit')"
+                                required
+                            />
+                        </div>
                         <div class="col-span-2">
                             <div class="flex items-center gap-1">
                                 <InputLabel for="description" value="Description" />
@@ -139,6 +176,23 @@ import { ref } from 'vue';
                                 nameProp="name"
                                 default_option="Choose Unit Owner"
                                 @change="form.clearErrors('unit_owner_id')"
+                            />
+                        </div>
+                        <div class="col-span-1">
+                            <div class="flex items-center gap-1">
+                                <InputLabel for="level" value="Level" />
+                                <ValidateTransition>
+                                    <InputError :message="form.errors.level" />
+                                </ValidateTransition>
+                            </div>
+                            <TextInput
+                                type="text"
+                                id="level"
+                                v-model="form.level"
+                                class="mt-1 block w-full"
+                                placeholder="Fill up level..."
+                                @input="form.clearErrors('level')"
+                                required
                             />
                         </div>
                     </div>

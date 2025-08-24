@@ -20,7 +20,8 @@ class ProgramController extends Controller
 
         $query->when($request->search_item, fn($q, $v) => $q
             ->where('unit_no', 'LIKE', "%{$v}%")
-            ->orWhere('unit_title', 'LIKE', "%{$v}%"))
+            ->orWhere('unit_title', 'LIKE', "%{$v}%")
+            ->orWhere('unit_code', $v))
             ->when($request->class_search, fn($q, $v) => $q
             ->where('class_type_id', $v))
             ->when($request->unit_search, fn($q, $v) => $q

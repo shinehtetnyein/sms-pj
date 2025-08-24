@@ -63,16 +63,13 @@ watch([selectedMajor, search_year, search_student_name], debounce(function([new_
         <section class="w-full bg-lightlabel py-16 px-4 font-arial">
             <div class="max-w-screen-xl mx-auto">
                 <h1 class="text-3xl font-semibold text-primary uppercase mb-4 text-center">Our Alumni</h1>
-                <div v-if="alumnis.data.length == 0" class="bg-danger p-2 text-lightlabel font-arial rounded-md text-center text-lg font-semibold w-1/3 mx-auto uppercase">
-                    No Information
-                </div>
 
-                <p v-if="alumnis.data.length" class="text-darklabel text-md text-center mb-6">
+                <p class="text-darklabel text-md text-center mb-6">
                     “At Victoria Unity College, our alumni are a testament to the impact of quality education. They go on to lead, inspire, and make meaningful contributions across industries and communities - both locally and globally.”
                 </p>
 
                 <!-- Filters -->
-                <div v-if="alumnis.data.length" class="flex flex-col sm:flex-row gap-2 w-full md:w-auto mb-6">
+                <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto mb-6">
                     <SelectInput
                         class="w-full sm:w-64"
                         :value="majors"
@@ -92,6 +89,9 @@ watch([selectedMajor, search_year, search_student_name], debounce(function([new_
                         placeholder="Search Year..."
                         class="mt-1 block w-full sm:w-64"
                     />
+                </div>
+                <div v-if="alumnis.data.length == 0" class="bg-danger p-2 text-lightlabel font-arial rounded-md text-center text-lg font-semibold w-1/3 mx-auto uppercase">
+                    No Information
                 </div>
 
                 <!-- Alumni Cards Grid -->

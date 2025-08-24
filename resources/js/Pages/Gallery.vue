@@ -58,7 +58,7 @@ function filterImages(){
                         Our Activities
                     </h1>
 
-                    <div v-if="images.data.length" class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                    <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
                         <SelectInput
                             class="w-full sm:w-64"
                             :value="imageTypes"

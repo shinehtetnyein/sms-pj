@@ -225,6 +225,9 @@ function all_check_fn(){
                                         <th scope="col" class="px-6 py-3">Unit Owner</th>
                                         <th scope="col" class="px-6 py-3">Unit No</th>
                                         <th scope="col" class="px-6 py-3">Unit Title</th>
+                                        <th scope="col" class="px-6 py-3">Unit Code</th>
+                                        <th scope="col" class="px-6 py-3">Credit</th>
+                                        <th scope="col" class="px-6 py-3">Level</th>
                                         <th scope="col" class="px-6 py-3">Class Type / Major</th>
                                         <th scope="col" class="px-6 py-3">Actions</th>
                                     </tr>
@@ -243,6 +246,9 @@ function all_check_fn(){
                                         </th>
                                         <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.unit_no }}</th>
                                         <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.unit_title }}</th>
+                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.unit_code }}</th>
+                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.credit }}</th>
+                                        <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.level }}</th>
                                         <th class="px-6 py-3 font-arial font-normal text-label whitespace-nowrap">{{ program.class_type.name + ' - ' + program.class_type.major.name }}</th>
                                         <td class="px-6 py-3">
                                             <div class="flex items-center justify-center space-x-2">

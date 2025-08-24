@@ -134,6 +134,18 @@ function hasPrograms(major) {
                                                 <h3 class="text-lg font-semibold text-primary mb-2">
                                                     {{ program.unit_title }}
                                                 </h3>
+                                                <!-- Meta details in badges -->
+                                                <div class="flex flex-wrap gap-2 mb-3">
+                                                    <span class="bg-primary text-white text-xs font-semibold px-2 py-1 rounded">
+                                                        Code: {{ program.unit_code }}
+                                                    </span>
+                                                    <span class="bg-danger text-white text-xs font-semibold px-2 py-1 rounded">
+                                                        Credit: {{ program.credit }}
+                                                    </span>
+                                                    <span class="bg-success text-white text-xs font-semibold px-2 py-1 rounded">
+                                                        Level: {{ program.level }}
+                                                    </span>
+                                                </div>
                                                 <p class="text-sm text-darklabel">
                                                     {{ program.description }}
                                                 </p>

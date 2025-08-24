@@ -9,6 +9,27 @@ const slidesCount = 3;
 const currentSlide = ref(0);
 let interval = null;
 
+const slides = [
+    {
+        title: "Welcome To",
+        highlight: "Victoria Unity College",
+        description: "Learning should be an enjoyable and engaging experience, fostering a lifelong love of discovery.",
+        image: "/images/sample.jpg"
+    },
+    {
+        title: "Empowering Education",
+        highlight: "Your Future Starts Here",
+        description: "The beautiful thing about learning is nobody can take it away from you.",
+        image: "/images/sample1.jpg"
+    },
+    {
+        title: "Discover & Grow",
+        highlight: "Achieve Your Dreams",
+        description: "Success is not a secret. It is the result of preparation, hard work, and learning from failure.",
+        image: "/images/sample3.jpg"
+    }
+];
+
 const startAutoSlide = () => {
     interval = setInterval(() => {
         currentSlide.value = (currentSlide.value + 1) % slidesCount
@@ -54,13 +75,13 @@ onUnmounted(() => {
 
             <!-- Static text overlay -->
             <div class="absolute inset-0 flex items-center z-20 mx-16">
-                <div class="max-w-2xl font-arial">
+                <div class="max-w-2xl font-arial transition-opacity duration-500" :key="currentSlide">
                     <h1 class="text-3xl font-semibold mb-2 uppercase flex flex-col gap-1">
-                        <span class="text-white">Welcome To</span>
-                        <span class="text-warning animate-glow">Victoria Unity College</span>
+                        <span class="text-white">{{ slides[currentSlide].title }}</span>
+                        <span class="text-warning animate-glow">{{ slides[currentSlide].highlight }}</span>
                     </h1>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
-                        Learning should be an enjoyable and engaging experience, fostering a lifelong love of discovery. The beautiful thing about learning is nobody can take it away from you. Success is not a secret. It is the result of preparation, hard work, and learning from failure.
+                        {{ slides[currentSlide].description }}
                     </p>
                 </div>
             </div>
@@ -70,11 +91,14 @@ onUnmounted(() => {
                 class="flex h-full transition-transform duration-700 ease-in-out"
                 :style="{ transform: `translateX(-${currentSlide * 100}%)` }"
             >
-                <img src="/images/sample.jpg" alt="Slide 1" class="w-full h-full object-cover shrink-0" />
-                <img src="/images/sample1.jpg" alt="Slide 2" class="w-full h-full object-cover shrink-0" />
-                <img src="/images/sample3.jpg" alt="Slide 3" class="w-full h-full object-cover shrink-0" />
+                <img
+                    v-for="(slide, index) in slides"
+                    :key="index"
+                    :src="slide.image"
+                    :alt="`Slide ${index + 1}`"
+                    class="w-full h-full object-cover shrink-0"
+                />
             </div>
-
             <!-- Navigation buttons -->
             <button
                 @click="prevSlide"

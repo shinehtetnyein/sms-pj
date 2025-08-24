@@ -22,8 +22,11 @@ class ProgramRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'unit_no' => 'required',
+            'unit_no' => 'required|integer',
             'unit_title' => 'required',
+            'unit_code' => 'required',
+            'credit' => 'required|integer',
+            'level' => 'required|integer',
             'description' => 'required',
             'class_type_id' => 'required',
             'unit_owner_id' => 'required',
