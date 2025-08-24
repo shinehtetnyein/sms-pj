@@ -1,1 +1,0 @@
-import{c as a,o as r,w as t,r as o,T as s}from"./app-DZ9E4Mpm.js";import{_ as n}from"./_plugin-vue_export-helper-DlAUqK2U.js";const c={};function i(e,f){return r(),a(s,{name:"slide-fade"},{default:t(()=>[o(e.$slots,"default")]),_:3})}const l=n(c,[["render",i]]);export{l as V};
