@@ -19,7 +19,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
                     <h1 class="text-3xl font-semibold mb-2 uppercase">
                         <span class="text-warning animate-glow">Who We are</span>
                     </h1>
-                    <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
+                    <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-2 rounded-md font-semibold">
                         Victoria Unity College (VUC), formerly Victoria Unity College, is an independent college established in 2012. It offers BTEC HND programs with Pearson and South Essex College, and top-up degrees with the University of Wolverhampton. Located in Yangon, Myanmar, VUC fosters academic excellence, critical thinking, and global awareness. VUC alumni work across sectors like construction, business, IT, and telecommunications.
                     </p>
                 </div>

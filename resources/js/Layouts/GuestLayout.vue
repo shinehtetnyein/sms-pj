@@ -55,7 +55,7 @@ onUnmounted(() => {
                     </svg>
                 </button>
                 <SlideTransition>
-                    <div v-if="isOpen" class="space-y-3 flex flex-col w-full lg:hidden">
+                    <div v-if="isOpen" class="space-y-3 flex flex-col w-full lg:hidden px-2">
                         <NavLink :href="route('home')" :active="route().current('home')" class="mt-4">Home</NavLink>
                         <NavLink :href="route('about')" :active="route().current('about')">About Us</NavLink>
                         <NavLink :href="route('academic')" :active="route().current('academic')">Academic Programs</NavLink>

@@ -108,7 +108,7 @@ function hasPrograms(major) {
                                             {{ class_type.name }}
                                         </div>
                                         <div
-                                            class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 gap-6 border-l-4 border-warning rounded-b p-4"
+                                            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 border-l-4 border-warning rounded-b p-4"
                                         >
                                             <div
                                                 v-for="(program, p_index) in class_type.programs"
