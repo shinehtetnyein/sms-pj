@@ -1,0 +1,1 @@
+import{c as e,o,w as t,r as n,T as s}from"./app-lGh8AKMC.js";import{_ as a}from"./_plugin-vue_export-helper-DlAUqK2U.js";const c={};function i(r,_){return o(),e(s,{name:"bounce"},{default:t(()=>[n(r.$slots,"default")]),_:3})}const m=a(c,[["render",i]]);export{m as A};
