@@ -14,19 +14,19 @@ const slides = [
         title: "Welcome To",
         highlight: "Victoria Unity College",
         description: "Learning should be an enjoyable and engaging experience, fostering a lifelong love of discovery.",
-        image: "/images/sample.jpg"
+        image: "/images/home1.jpg"
     },
     {
         title: "Empowering Education",
         highlight: "Your Future Starts Here",
         description: "The beautiful thing about learning is nobody can take it away from you.",
-        image: "/images/sample1.jpg"
+        image: "/images/home2.jpg"
     },
     {
         title: "Discover & Grow",
         highlight: "Achieve Your Dreams",
         description: "Success is not a secret. It is the result of preparation, hard work, and learning from failure.",
-        image: "/images/sample3.jpg"
+        image: "/images/home3.jpg"
     }
 ];
 

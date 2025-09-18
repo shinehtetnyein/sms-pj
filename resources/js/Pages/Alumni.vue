@@ -56,7 +56,7 @@ watch([selectedMajor, search_year, search_student_name], debounce(function([new_
 
             <!-- Image -->
             <div class="flex h-full">
-                <img src="/images/sample.jpg" alt="Image 1" class="w-full h-full object-cover" />
+                <img src="/images/alumni.jpg" alt="Image 1" class="w-full h-full object-cover" />
             </div>
         </section>
         <!-- Alumni Grid -->

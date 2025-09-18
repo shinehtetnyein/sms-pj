@@ -27,7 +27,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 
             <!-- Image -->
             <div class="flex h-full">
-                <img src="/images/sample.jpg" alt="Image 1" class="w-full h-full object-cover" />
+                <img src="/images/about2.jpg" alt="Image 1" class="w-full h-full object-cover" />
             </div>
         </section>
 
