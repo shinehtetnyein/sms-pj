@@ -18,10 +18,16 @@ class UserSeeder extends Seeder
         User::truncate();
         Schema::enableForeignKeyConstraints();
 
-        User::create([
-            'name' => 'A',
-            'email' => 'a@gmail.com',
-            'password' => bcrypt('123'),
-        ]);
+        $columns = ['name', 'email', 'password'];
+        $values = [
+            ['admin1', 'admin1@gmail.com', bcrypt('123')],
+            ['admin2', 'admin2@gmail.com', bcrypt('123')],
+            ['admin3', 'admin3@gmail.com', bcrypt('123')],
+            ['admin4', 'admin4@gmail.com', bcrypt('123')],
+        ];
+
+        foreach ($values as $key => $value) {
+            User::create(array_combine($columns, $value));
+        }
     }
 }
