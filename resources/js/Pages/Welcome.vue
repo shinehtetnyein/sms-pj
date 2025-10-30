@@ -13,18 +13,21 @@ const slides = [
     {
         title: "Welcome To",
         highlight: "Victoria Unity College",
+        sub_title: "Formerly known as",
         description: "Learning should be an enjoyable and engaging experience, fostering a lifelong love of discovery.",
         image: "/images/home1.jpg"
     },
     {
         title: "Empowering Education",
         highlight: "Your Future Starts Here",
+        sub_title: null,
         description: "The beautiful thing about learning is nobody can take it away from you.",
         image: "/images/home2.jpg"
     },
     {
         title: "Discover & Grow",
         highlight: "Achieve Your Dreams",
+        sub_title: null,
         description: "Success is not a secret. It is the result of preparation, hard work, and learning from failure.",
         image: "/images/home3.jpg"
     }
@@ -80,6 +83,9 @@ onUnmounted(() => {
                         <span class="text-white">{{ slides[currentSlide].title }}</span>
                         <span class="text-warning animate-glow">{{ slides[currentSlide].highlight }}</span>
                     </h1>
+                    <p v-if="slides[currentSlide].sub_title" class="text-lightlabel text-md leading-relaxed italic mb-3 rounded-md font-semibold">
+                        {{ slides[currentSlide].sub_title }} <span class="text-warning animate-glow">Victoria University College</span>
+                    </p>
                     <p class="text-lightlabel text-md leading-relaxed bg-black/50 p-3 rounded-md font-semibold">
                         {{ slides[currentSlide].description }}
                     </p>
