@@ -35,7 +35,12 @@ const submit = () => {
         <Head title="Log in" />
 
         <div class="w-full max-w-md bg-white rounded-lg p-8 shadow-md shadow-primary">
-            <h1 class="text-2xl font-semibold text-primary text-center mb-6 uppercase">Login to Your Account</h1>
+            <Link
+                :href="route('home')"
+                class="block text-2xl font-semibold text-primary hover:text-primary_hover uppercase text-center mb-5"
+            >
+                Login to Your Account
+            </Link>
             <div v-if="status" class="mb-4 text-sm font-medium text-green-500">
                 {{ status }}
             </div>

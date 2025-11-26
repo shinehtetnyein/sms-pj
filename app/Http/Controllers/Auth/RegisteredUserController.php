@@ -46,6 +46,6 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('image_type.index', absolute: false));
+        return redirect(route('role.index', absolute: false));
     }
 }

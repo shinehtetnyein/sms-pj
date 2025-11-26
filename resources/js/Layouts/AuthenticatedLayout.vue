@@ -1,11 +1,9 @@
 <script setup>
-import { ref } from 'vue';
-import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
-import { Link } from '@inertiajs/vue3';
+import { ref } from 'vue';
 
 const showingNavigationDropdown = ref(false);
 </script>
@@ -20,66 +18,67 @@ const showingNavigationDropdown = ref(false);
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div class="flex h-16 justify-between">
                         <div class="flex">
-                            <!-- Logo -->
-                            <div class="flex shrink-0 items-center">
-                                <img
-                                    src="/images/vuc.jpg"
-                                    alt="Victoria Unity College Logo"
-                                    class="w-20 h-auto object-cover"
-                                />
+                            <div class="flex shrink-0 items-center font-arial text-primary font-semibold">
+                                SMS
                             </div>
 
                             <!-- Navigation Links -->
                             <div
                                 class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex flex-row items-center"
                             >
-                                <NavLink
-                                    :href="route('image_type.index')"
-                                    :active="route().current('image_type.index')"
+                                <NavLink v-if="$page.props.auth.user.role_id == 1"
+                                    :href="route('user.index')"
+                                    :active="route().current('user.index')"
                                 >
-                                    Image Types
+                                    User Management
+                                </NavLink>
+                                <NavLink v-if="$page.props.auth.user.role_id == 1"
+                                    :href="route('course.index')"
+                                    :active="route().current('course.index')"
+                                >
+                                    Course
+                                </NavLink>
+                                <NavLink v-if="$page.props.auth.user.role_id == 1 || $page.props.auth.user.role_id == 2 || $page.props.auth.user.role_id == 4"
+                                    :href="route('exam.index')"
+                                    :active="route().current('exam.index')"
+                                >
+                                    Exam
+                                </NavLink>
+                                <NavLink v-if="$page.props.auth.user.role_id == 1"
+                                    :href="route('grade.index')"
+                                    :active="route().current('grade.index')"
+                                >
+                                    Grades
+                                </NavLink>
+                                <NavLink v-if="$page.props.auth.user.role_id == 1"
+                                    :href="route('subject.index')"
+                                    :active="route().current('subject.index')"
+                                >
+                                    Subjects
+                                </NavLink>
+                                <NavLink v-if="$page.props.auth.user.role_id == 2 || $page.props.auth.user.role_id == 4"
+                                    :href="route('homework.index')"
+                                    :active="route().current('homework.index')"
+                                >
+                                    Homeworks
+                                </NavLink>
+                                <NavLink v-if="$page.props.auth.user.role_id == 4"
+                                    :href="route('homework_submission.index')"
+                                    :active="route().current('homework_submission.index')"
+                                >
+                                    Homework Submissions
                                 </NavLink>
                                 <NavLink
-                                    :href="route('gallery.index')"
-                                    :active="route().current('gallery.index')"
+                                    :href="route('library.index')"
+                                    :active="route().current('library.index')"
                                 >
-                                    Gallery
+                                    Library
                                 </NavLink>
-                                <NavLink
-                                    :href="route('major.index')"
-                                    :active="route().current('major.index')"
+                                <NavLink v-if="$page.props.auth.user.role_id == 1"
+                                    :href="route('role.index')"
+                                    :active="route().current('role.index')"
                                 >
-                                    Major
-                                </NavLink>
-                                <NavLink
-                                    :href="route('class_type.index')"
-                                    :active="route().current('class_type.index')"
-                                >
-                                    Class Types
-                                </NavLink>
-                                <NavLink
-                                    :href="route('unit_owner.index')"
-                                    :active="route().current('unit_owner.index')"
-                                >
-                                    Unit Owners
-                                </NavLink>
-                                <NavLink
-                                    :href="route('program.index')"
-                                    :active="route().current('program.index')"
-                                >
-                                    Academic Programs
-                                </NavLink>
-                                <NavLink
-                                    :href="route('alumni.index')"
-                                    :active="route().current('alumni.index')"
-                                >
-                                    Alumni
-                                </NavLink>
-                                <NavLink
-                                    :href="route('event.index')"
-                                    :active="route().current('event.index')"
-                                >
-                                    News & Events
+                                    Role
                                 </NavLink>
                             </div>
                         </div>
@@ -182,53 +181,59 @@ const showingNavigationDropdown = ref(false);
                     class="sm:hidden"
                 >
                     <div class="space-y-1 pb-3 pt-2">
-                        <!-- <ResponsiveNavLink
-                            :href="route('dashboard')"
-                            :active="route().current('dashboard')"
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
+                            :href="route('user.index')"
+                            :active="route().current('user.index')"
                         >
-                            Dashboard
-                        </ResponsiveNavLink> -->
-                        <ResponsiveNavLink
-                            :href="route('image_type.index')"
-                            :active="route().current('image_type.index')"
+                            User Management
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
+                            :href="route('course.index')"
+                            :active="route().current('course.index')"
                         >
-                            Image Types
+                            Course
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1 || $page.props.auth.user.role_id == 2 || $page.props.auth.user.role_id == 4"
+                            :href="route('exam.index')"
+                            :active="route().current('exam.index')"
+                        >
+                            Exam
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
+                            :href="route('grade.index')"
+                            :active="route().current('grade.index')"
+                        >
+                            Grades
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
+                            :href="route('subject.index')"
+                            :active="route().current('subject.index')"
+                        >
+                            Subjects
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 2 || $page.props.auth.user.role_id == 4"
+                            :href="route('homework.index')"
+                            :active="route().current('homework.index')"
+                        >
+                            Homeworks
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 4"
+                            :href="route('homework_submission.index')"
+                            :active="route().current('homework_submission.index')"
+                        >
+                            Homework Submissions
                         </ResponsiveNavLink>
                         <ResponsiveNavLink
-                            :href="route('alumni.index')"
-                            :active="route().current('alumni.index')"
+                            :href="route('library.index')"
+                            :active="route().current('library.index')"
                         >
-                            Alumni
+                            Library
                         </ResponsiveNavLink>
-                        <ResponsiveNavLink
-                            :href="route('gallery.index')"
-                            :active="route().current('gallery.index')"
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
+                            :href="route('role.index')"
+                            :active="route().current('role.index')"
                         >
-                            Gallery
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink
-                            :href="route('event.index')"
-                            :active="route().current('event.index')"
-                        >
-                            News & Events
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink
-                            :href="route('class_type.index')"
-                            :active="route().current('class_type.index')"
-                        >
-                            Class Types
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink
-                            :href="route('unit_owner.index')"
-                            :active="route().current('unit_owner.index')"
-                        >
-                            Unit Owners
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink
-                            :href="route('program.index')"
-                            :active="route().current('program.index')"
-                        >
-                            Academic Programs
+                            Role
                         </ResponsiveNavLink>
                     </div>
 
