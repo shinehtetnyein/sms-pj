@@ -74,7 +74,7 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Homeworks
                                 </NavLink>
-                                <NavLink v-if="$page.props.auth.user.role_id == 4"
+                                <NavLink v-if="$page.props.auth.user.role_id == 4 || $page.props.auth.user.role_id == 2"
                                     :href="route('homework_submission.index')"
                                     :active="route().current('homework_submission.index')"
                                 >
@@ -241,7 +241,7 @@ const showingNavigationDropdown = ref(false);
                         >
                             Homeworks
                         </ResponsiveNavLink>
-                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 4"
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 4 || $page.props.auth.user.role_id == 2"
                             :href="route('homework_submission.index')"
                             :active="route().current('homework_submission.index')"
                         >

@@ -19,7 +19,6 @@ return new class extends Migration
             $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete(); // student
             $table->text('description')->nullable();
             $table->text('attachment')->nullable();
-            $table->timestamp('submitted_at')->nullable();
             $table->timestamps();
         });
     }

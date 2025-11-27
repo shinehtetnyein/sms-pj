@@ -69,7 +69,7 @@ import { useForm, usePage } from '@inertiajs/vue3';
                                 </ValidateTransition>
                             </div>
                             <FileInput
-                                required
+                                :required="state == 'create'"
                                 accept=".pdf"
                                 @input="upload"
                                 class="block w-full mt-1"
