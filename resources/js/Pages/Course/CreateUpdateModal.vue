@@ -73,8 +73,8 @@ import { useForm, usePage } from '@inertiajs/vue3';
                         </div>
                         <div class="col-span-1">
                             <div class="flex items-center gap-1 mb-2">
-                                <InputLabel for="subjects" value="Subjects" />
                                 <ValidateTransition>
+                                    <InputLabel for="subjects" value="Subjects" />
                                     <InputError :message="form.errors.subjects" />
                                 </ValidateTransition>
                             </div>

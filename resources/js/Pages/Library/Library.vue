@@ -193,7 +193,7 @@ function all_check_fn(){
                             <table class="w-full text-sm text-left text-label font-arial">
                                 <thead class="text-xs text-lightlabel uppercase bg-primary">
                                     <tr class="text-center">
-                                        <th scope="col" class="p-4">
+                                        <th scope="col" class="p-4" v-if="$page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1">
                                             <div class="flex items-center">
                                                 <input v-model="all_check_val" @change="all_check_fn($event)" type="checkbox" class="w-4 h-4 text-primary bg-white border-border rounded focus:ring-primary_hover focus:ring-2">
                                                 <label class="sr-only">checkbox</label>
@@ -206,7 +206,7 @@ function all_check_fn(){
                                 </thead>
                                 <tbody>
                                     <tr v-for="(library, index) in libraries.data" class="text-center border-b border-border" :key="library.id">
-                                        <td class="w-4 p-4">
+                                        <td class="w-4 p-4" v-if="$page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1">
                                             <div class="flex items-center">
                                                 <input v-if="all_check_val == false" @change="check_input(library.id, $event)" type="checkbox" class="w-4 h-4 text-primary bg-white border-border rounded focus:ring-primary_hover focus:ring-2">
                                                 <label class="sr-only">checkbox</label>
