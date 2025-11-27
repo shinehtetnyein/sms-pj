@@ -33,6 +33,12 @@ const showingNavigationDropdown = ref(false);
                                     User Management
                                 </NavLink>
                                 <NavLink v-if="$page.props.auth.user.role_id == 1"
+                                    :href="route('teacher.index')"
+                                    :active="route().current('teacher.index')"
+                                >
+                                    Teacher Assignment
+                                </NavLink>
+                                <NavLink v-if="$page.props.auth.user.role_id == 1"
                                     :href="route('course.index')"
                                     :active="route().current('course.index')"
                                 >
@@ -186,6 +192,12 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('user.index')"
                         >
                             User Management
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
+                            :href="route('teacher.index')"
+                            :active="route().current('teacher.index')"
+                        >
+                            Teacher Assignment
                         </ResponsiveNavLink>
                         <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
                             :href="route('course.index')"

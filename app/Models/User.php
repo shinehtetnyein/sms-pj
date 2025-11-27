@@ -60,4 +60,8 @@ class User extends Authenticatable
     public function studentHomeworks(){
         return $this->hasMany(HomeworkSubmission::class);
     }
+
+    public function teacherCourses() {
+        return $this->belongsToMany(Course::class, 'teacher_grade_subjects');
+    }
 }

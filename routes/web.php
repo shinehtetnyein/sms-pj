@@ -18,6 +18,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SubjectController;
+use App\Http\Controllers\TeacherGradeSubjectController;
 use App\Http\Controllers\UnitOwnerController;
 use App\Http\Controllers\UserAlumniController;
 use App\Http\Controllers\UserEventController;
@@ -44,6 +45,7 @@ Route::get('/file/{path}', function($path){
 
 Route::middleware('auth')->group(function () {
     Route::resource('user', UserManagementController::class);
+    Route::resource('teacher', TeacherGradeSubjectController::class);
     Route::resource('course', CourseController::class);
     Route::resource('exam', ExamController::class);
     Route::resource('grade', GradeController::class);
