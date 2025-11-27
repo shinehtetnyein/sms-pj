@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(Course::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete(); // teacher
-            $table->enum('room', ['A', 'B'])->nullable(); // null will be all rooms
+            $table->enum('room', ['A', 'B'])->nullable();
             $table->string('title');
             $table->text('description')->nullable();
             $table->date('due_date');

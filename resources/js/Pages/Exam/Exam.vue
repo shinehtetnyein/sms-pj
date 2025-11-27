@@ -185,9 +185,9 @@ function all_check_fn(){
                                         Delete Selected
                                     </button>
                                 </FadeTransition>
-                                <input v-if="$page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1" type="checkbox" v-model="all_check_val" @change="all_check_fn($event)" class="w-4 h-4 rounded border-border text-primary" />
+                                <input v-if="$page.props.auth.user.role_id == 1 || $page.props.auth.user.role_id == 2" type="checkbox" v-model="all_check_val" @change="all_check_fn($event)" class="w-4 h-4 rounded border-border text-primary" />
                                 <button
-                                    v-if="$page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1"
+                                    v-if="$page.props.auth.user.role_id == 1 || $page.props.auth.user.role_id == 2"
                                     @click="_modal_open('create', null)"
                                     class="flex items-center justify-center gap-1 px-4 py-2 text-sm font-arial text-lightlabel bg-primary rounded-lg hover:bg-primary_hover focus:ring-4 focus:ring-primary_hover"
                                 >
@@ -204,19 +204,19 @@ function all_check_fn(){
                                 <table class="min-w-full text-sm text-label font-arial">
                                     <thead class="bg-primary text-lightlabel text-xs uppercase">
                                         <tr class="text-center">
-                                            <th class="p-3" v-if="$page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1">
+                                            <th class="p-3" v-if="$page.props.auth.user.role_id == 1 || $page.props.auth.user.role_id == 2">
                                             </th>
                                             <th class="px-4 py-2">ID</th>
                                             <th class="px-4 py-2">Subject</th>
                                             <th class="px-4 py-2">Exam Date</th>
                                             <th class="px-4 py-2">Start Time</th>
                                             <th class="px-4 py-2">End Time</th>
-                                            <th class="px-4 py-2" v-if="$page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1">Actions</th>
+                                            <th class="px-4 py-2" v-if="$page.props.auth.user.role_id == 1 || $page.props.auth.user.role_id == 2">Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-border text-center">
                                         <tr v-for="(exam, index) in exams" :key="exam.id">
-                                            <td class="p-3" v-if="$page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1">
+                                            <td class="p-3" v-if="$page.props.auth.user.role_id == 1 || $page.props.auth.user.role_id == 2">
                                                 <input
                                                     v-if="!all_check_val"
                                                     type="checkbox"
@@ -229,7 +229,7 @@ function all_check_fn(){
                                             <td class="px-4 py-2">{{ exam.exam_date }}</td>
                                             <td class="px-4 py-2">{{ exam.start_time }}</td>
                                             <td class="px-4 py-2">{{ exam.end_time }}</td>
-                                            <td class="px-4 py-2" v-if="$page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1">
+                                            <td class="px-4 py-2" v-if="$page.props.auth.user.role_id == 1 || $page.props.auth.user.role_id == 2">
                                                 <div class="flex items-center justify-center gap-2">
                                                     <button @click="_modal_open('edit', exam)" class="text-warning hover:text-warning_hover rounded-lg focus:outline-none" type="button">
                                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">

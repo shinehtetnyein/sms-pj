@@ -26,6 +26,12 @@ const showingNavigationDropdown = ref(false);
                             <div
                                 class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex flex-row items-center"
                             >
+                                <NavLink
+                                    :href="route('dashboard')"
+                                    :active="route().current('dashboard')"
+                                >
+                                    Dashboard
+                                </NavLink>
                                 <NavLink v-if="$page.props.auth.user.role_id == 1"
                                     :href="route('user.index')"
                                     :active="route().current('user.index')"
@@ -187,6 +193,12 @@ const showingNavigationDropdown = ref(false);
                     class="sm:hidden"
                 >
                     <div class="space-y-1 pb-3 pt-2">
+                        <ResponsiveNavLink
+                            :href="route('dashboard')"
+                            :active="route().current('dashboard')"
+                        >
+                            Dashboard
+                        </ResponsiveNavLink>
                         <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
                             :href="route('user.index')"
                             :active="route().current('user.index')"
