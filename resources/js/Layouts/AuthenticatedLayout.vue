@@ -56,6 +56,12 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Exam
                                 </NavLink>
+                                <NavLink v-if="$page.props.auth.user.role_id == 2 || $page.props.auth.user.role_id == 4"
+                                    :href="route('exam_result.index')"
+                                    :active="route().current('exam_result.index')"
+                                >
+                                    Exam Result
+                                </NavLink>
                                 <NavLink v-if="$page.props.auth.user.role_id == 1"
                                     :href="route('grade.index')"
                                     :active="route().current('grade.index')"
@@ -222,6 +228,12 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('exam.index')"
                         >
                             Exam
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 2 || $page.props.auth.user.role_id == 4"
+                            :href="route('exam_result.index')"
+                            :active="route().current('exam_result.index')"
+                        >
+                            Exam Result
                         </ResponsiveNavLink>
                         <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
                             :href="route('grade.index')"

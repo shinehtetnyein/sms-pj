@@ -153,7 +153,7 @@ function all_check_fn(){
                     @create_modal_open="_modal_open('create', null)"
                     title="Library"
                     desc="Fill up your Information."
-                    :add_btn="true"
+                    :add_btn="$page.props.auth.user.role_id == 3"
                     :upload_btn="false"
                 />
                 <div v-else>

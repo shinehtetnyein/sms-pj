@@ -150,7 +150,7 @@ function all_check_fn(){
                     @create_modal_open="_modal_open('create', null)"
                     title="Exam"
                     desc="Fill up your Information."
-                    :add_btn="true"
+                    :add_btn="$page.props.auth.user.role_id != 4"
                     :upload_btn="false"
                 />
                 <div v-else>

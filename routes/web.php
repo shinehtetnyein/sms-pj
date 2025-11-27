@@ -7,6 +7,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\ExamController;
+use App\Http\Controllers\ExamResultController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\HomeworkController;
@@ -51,6 +52,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('grade', GradeController::class);
     Route::resource('subject', SubjectController::class);
     Route::resource('homework', HomeworkController::class);
+    Route::resource('exam_result', ExamResultController::class);
     Route::resource('homework_submission', HomeworkSubmissionController::class);
     Route::resource('library', LibraryController::class);
     Route::resource('role', RoleController::class);
