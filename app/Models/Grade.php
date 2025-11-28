@@ -13,4 +13,8 @@ class Grade extends Model
     public function subjects() {
         return $this->belongsToMany(Subject::class, 'courses');
     }
+
+    public function users(){
+        return $this->hasMany(User::class);
+    }
 }
