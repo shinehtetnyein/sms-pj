@@ -1,32 +1,19 @@
 <?php
 
-use App\Http\Controllers\AcademicController;
-use App\Http\Controllers\AlumniController;
-use App\Http\Controllers\ClassTypeController;
-use App\Http\Controllers\ContactController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\EventController;
 use App\Http\Controllers\ExamController;
 use App\Http\Controllers\ExamResultController;
-use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\HomeworkController;
 use App\Http\Controllers\HomeworkSubmissionController;
-use App\Http\Controllers\ImageTypeController;
 use App\Http\Controllers\LibraryController;
-use App\Http\Controllers\MajorController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TeacherGradeSubjectController;
-use App\Http\Controllers\UnitOwnerController;
-use App\Http\Controllers\UserAlumniController;
-use App\Http\Controllers\UserEventController;
-use App\Http\Controllers\UserGalleryController;
 use App\Http\Controllers\UserManagementController;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -56,6 +43,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('homework_submission', HomeworkSubmissionController::class);
     Route::resource('library', LibraryController::class);
     Route::resource('role', RoleController::class);
+    Route::resource('attendance', AttendanceController::class);
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
