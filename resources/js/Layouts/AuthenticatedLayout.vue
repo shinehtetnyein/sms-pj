@@ -68,6 +68,12 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Attendance
                                 </NavLink>
+                                <NavLink v-if="$page.props.auth.user.role_id == 2 || $page.props.auth.user.role_id == 4"
+                                    :href="route('timetable.index')"
+                                    :active="route().current('timetable.index')"
+                                >
+                                    Timetable
+                                </NavLink>
                                 <NavLink v-if="$page.props.auth.user.role_id == 1"
                                     :href="route('grade.index')"
                                     :active="route().current('grade.index')"
@@ -246,6 +252,12 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('attendance.index')"
                         >
                             Attendance
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 2 || $page.props.auth.user.role_id == 4"
+                            :href="route('timetable.index')"
+                            :active="route().current('timetable.index')"
+                        >
+                            Timetable
                         </ResponsiveNavLink>
                         <ResponsiveNavLink v-if="$page.props.auth.user.role_id == 1"
                             :href="route('grade.index')"
