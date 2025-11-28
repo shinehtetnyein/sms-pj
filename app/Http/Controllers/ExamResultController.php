@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
+use Dompdf\Dompdf;
 
 class ExamResultController extends Controller
 {
@@ -142,5 +143,22 @@ class ExamResultController extends Controller
             'search_item' => $request->search_item,
             'page' => $request->page,
         ])->with('message', 'Deleted Successfully!');
+    }
+
+    public function download(ExamResult $exam_result)
+    {
+        $dompdf = new Dompdf();
+
+        $html = view('pdf.exam_result', [
+            'exam_result' => $exam_result
+        ])->render(); //to get plain html from blade view
+
+        $dompdf->loadHtml($html);
+
+        $dompdf->setPaper('A4', 'portrait');
+
+        $dompdf->render();
+
+        return $dompdf->stream('Exam_Result_' . $exam_result->user->name . '.pdf');
     }
 }

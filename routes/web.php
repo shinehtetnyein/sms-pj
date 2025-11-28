@@ -53,6 +53,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('subject', SubjectController::class);
     Route::resource('homework', HomeworkController::class);
     Route::resource('exam_result', ExamResultController::class);
+    Route::get('/exam-result/{exam_result}/download', [ExamResultController::class, 'download'])->name('exam_result.download');
     Route::resource('homework_submission', HomeworkSubmissionController::class);
     Route::resource('library', LibraryController::class);
     Route::resource('role', RoleController::class);

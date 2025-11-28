@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Homework;
 use App\Models\HomeworkSubmission;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -36,6 +37,12 @@ class HomeworkSubmissionRequest extends FormRequest
 
                     if ($exists && $this->state == 'create') {
                         $fail('You have already submitted this.');
+                    }
+
+                    $homework = Homework::find($value);
+
+                    if ($homework && now()->gt($homework->due_date)) {
+                        $fail('Over due date.');
                     }
                 }
             ],
