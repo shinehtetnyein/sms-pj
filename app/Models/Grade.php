@@ -17,4 +17,7 @@ class Grade extends Model
     public function users(){
         return $this->hasMany(User::class);
     }
+    public function homework(){
+        return $this->hasManyThrough(Homework::class, Course::class);
+    }
 }

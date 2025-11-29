@@ -88,7 +88,7 @@ import { computed, ref, watch } from 'vue';
                                 @change="form.clearErrors('homework_id')"
                             />
                         </div>
-                        <div class="col-span-1">
+                        <div class="col-span-1" v-if="state != 'view'">
                             <div class="flex items-center gap-1">
                                 <InputLabel for="attachment" value="Attachment" />
                                 <ValidateTransition>

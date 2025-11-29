@@ -161,7 +161,7 @@ function all_check_fn(){
                 <InitialCard v-if="exists == false"
                     @create_modal_open="_modal_open('create', null)"
                     title="Attendance"
-                    desc="Fill up your Information."
+                    desc="No Record!"
                     :add_btn="true"
                     :upload_btn="false"
                 />

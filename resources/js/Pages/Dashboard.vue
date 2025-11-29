@@ -30,6 +30,7 @@ const props = defineProps({
     teacherCount: Number,
     studentCount: Number,
     barChartData: Object,
+    homeworkChartData: Object,
 })
 
 </script>
@@ -71,10 +72,16 @@ const props = defineProps({
                     </div>
                 </div>
                 <!-- Chart Row -->
-                <div class="mt-8">
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
                     <div class="bg-white shadow-lg rounded-xl p-6">
                         <h3 class="text-gray-700 font-semibold text-lg mb-4">Students per Grade</h3>
                         <Bar :data="barChartData" :options="{ responsive: true }" />
+                    </div>
+
+                    <div class="bg-white shadow-lg rounded-xl p-6">
+                        <h3 class="text-gray-700 font-semibold text-lg mb-4">Homeworks per Grade</h3>
+                        <Bar :data="homeworkChartData" :options="{ responsive: true }" />
                     </div>
                 </div>
             </div>

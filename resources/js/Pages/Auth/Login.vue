@@ -66,7 +66,7 @@ const submit = () => {
 
                 <div>
                     <div class="flex items-center gap-1">
-                        <InputLabel for="password" value="Passport" />
+                        <InputLabel for="password" value="Password" />
                         <ValidateTransition>
                             <InputError :message="form.errors.password" />
                         </ValidateTransition>

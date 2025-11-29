@@ -152,8 +152,8 @@ function all_check_fn(){
                 <InitialCard v-if="exists == false"
                     @create_modal_open="_modal_open('create', null)"
                     title="Library"
-                    desc="Fill up your Information."
-                    :add_btn="$page.props.auth.user.role_id == 3"
+                    :desc="($page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1) ? 'Fill up your Information.' : 'No Books Yet'"
+                    :add_btn="$page.props.auth.user.role_id == 3 || $page.props.auth.user.role_id == 1"
                     :upload_btn="false"
                 />
                 <div v-else>
