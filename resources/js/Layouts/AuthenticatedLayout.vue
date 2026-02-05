@@ -18,8 +18,10 @@ const showingNavigationDropdown = ref(false);
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div class="flex h-16 justify-between">
                         <div class="flex">
+
                             <div class="flex shrink-0 items-center font-arial text-primary font-semibold">
-                                SMS
+                                <img src="../../../public/logo.png" width="80px"/>
+                                <p>Future SMS</p>
                             </div>
 
                             <!-- Navigation Links -->
